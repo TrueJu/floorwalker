@@ -20,12 +20,18 @@ const BUTTON =
 
 /**
  * The hand-over under a reply that offers it: first one button, then the
- * form, then the issue number. The number stays under its question for as
- * long as the page is open.
+ * form, then the issue number, which is kept with the chat.
  */
-export function Handover({ question }: { question: string }) {
+export function Handover({
+  question,
+  issue,
+  onDone,
+}: {
+  question: string
+  issue?: string
+  onDone: (issue: string) => void
+}) {
   const [open, setOpen] = useState(false)
-  const [issue, setIssue] = useState<string | null>(null)
 
   if (issue) {
     return (
@@ -47,7 +53,7 @@ export function Handover({ question }: { question: string }) {
   return (
     <HandoverForm
       question={question}
-      onDone={setIssue}
+      onDone={onDone}
       onCancel={() => setOpen(false)}
     />
   )

@@ -65,6 +65,14 @@ export function ChevronIcon({ className }: Props) {
   )
 }
 
+export function PlusIcon({ className }: Props) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M10 4v12M4 10h12" />
+    </svg>
+  )
+}
+
 export function ArrowIcon({ className }: Props) {
   return (
     <svg {...base} className={className}>

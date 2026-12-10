@@ -12,7 +12,7 @@ to build.
 |---|---|---|
 | **User, browser** | ✅ Two roles: users ask; the project team reads the handed-over issues. | [SPEC §3](SPEC.md), [app.py](app.py) |
 | **DNS, server, HTTPS** | 🟡 The MVP runs on a team member's server. The container and an example for the HTTPS proxy (Caddy) are here; DNS, the server and the proxy itself are set up by the operator. | [README: Run with Docker](README.md#run-with-docker), [SPEC §9.1](SPEC.md) |
-| **Frontend** | ✅ A web page (React, Tailwind CSS, built with Vite), laid out for a phone first: an Ask tab with a welcome, example questions, the first-use instructions one tap away, an AI notice under the question box, sources under each answer that open the entry's text, thumbs up/down and a hand-over button; a Project team tab. | [frontend/](frontend/), [SPEC §9.2](SPEC.md) |
+| **Frontend** | ✅ A web page (React, Tailwind CSS, built with Vite), laid out for a phone first: an Ask tab with a home view (welcome, example questions, the chats of this browser tab, the first-use instructions one tap away) and the chats themselves, an AI notice under the question box, sources under each answer that open the entry's text, thumbs up/down and a hand-over button; a Project team tab. | [frontend/](frontend/), [SPEC §9.2](SPEC.md) |
 | ↳ legal pages | ⬜ No privacy page or terms. | — |
 | ↳ help | 🟡 First-use instructions on the page only. | [ui.ts](frontend/src/content/ui.ts) |
 | ↳ product analytics | 🟡 Answer log (reply type, sources, prompt version, model, time) and thumbs up/down, without text; no dashboard. | [rag/pipeline.py](rag/pipeline.py), [app.py](app.py) |
