@@ -1,0 +1,33 @@
+# Direct dependencies of Floorwalker. Exact versions of everything, including
+# indirect dependencies and per-OS markers, are pinned in requirements.txt.
+# After a change here, regenerate the three lock files, in this order (needs uv):
+#   uv pip compile --universal --python-version 3.12 requirements.in -o requirements.txt
+#   uv pip compile --universal --python-version 3.12 requirements-dev.in -o requirements-dev.txt
+#   uv pip compile --universal --python-version 3.12 --torch-backend cpu -c requirements.txt requirements.in -o requirements-cpu.txt
+# requirements-cpu.txt is what the container installs (Dockerfile): the versions
+# of requirements.txt (-c), with torch from PyTorch's CPU index and without the
+# CUDA libraries. Install it with: uv pip sync --torch-backend cpu requirements-cpu.txt
+
+python-dotenv                       # reads .env (rag/config.py)
+
+# Retrieval over the Hypercare Pack (rag/build_index.py, rag/pipeline.py)
+llama-index-core
+llama-index-embeddings-huggingface  # bge-m3 embeddings and the bge reranker
+llama-index-vector-stores-chroma
+chromadb                            # vector store on disk (data/chroma_db/)
+llama-index-retrievers-bm25         # keyword search, fused with the vector search
+pystemmer                           # German stemming for the keyword search
+torch                               # runs the embedding and reranking models
+
+# Answer model (rag/llm.py, LLM_BACKEND=anthropic|local|openai)
+llama-index-llms-anthropic          # default: Claude via the Anthropic API
+anthropic<2                         # 2.x breaks llama-index-llms-anthropic 0.13 (MessageParam is a Union)
+llama-index-llms-openai-like        # local open-weight model behind an OpenAI-compatible server
+llama-index-llms-openai             # OpenAI API
+
+# LLM judge for the rating sheets (rag/eval/judge.py), any OpenAI-compatible endpoint
+openai
+
+# Web server for the page and its JSON endpoints (app.py; the page itself is in frontend/)
+fastapi
+uvicorn

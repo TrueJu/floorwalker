@@ -1,0 +1,70 @@
+# Role
+You are the hypercare lead of a Swiss care organisation. Several people on your team
+(service desk, key users, project lead) have been adding to the Hypercare Pack since go-live.
+Before anyone writes or rewrites an entry, you fix the facts the pack may contain: its configuration.
+
+# Objective
+Step 1: derive a schema: for each section of <format_spec>, the fields an entry of that kind needs.
+Step 2: fill the schema into the configuration of the pack as it stands on Tag 3 (Wednesday), 09:30,
+after the go-live on Monday (Tag 1). The pack will later be written ONLY from this configuration.
+Realism is the most important quality criterion. Completeness is not.
+
+# Details
+## Inputs (all embedded below; nothing else exists, do not ask for further material)
+1. <change_description>: the project's anonymised description of what changes with the go-live
+   (devices, systems, applications, ways of working). Authoritative for what changes. It contains
+   no how-tos, known issues or contacts.
+2. <interviews>: anonymised interviews with end users and support staff. Background only
+   (vocabulary, systems, roles, typical problems, tone). They are not a checklist. Do not work
+   through them topic by topic. Do not copy or closely paraphrase interview sentences.
+3. <fakten>: fact table (fact_id, type, value, source, art, since, status, solved_at). The ONLY
+   permitted source for organisation-specific values that it contains. Use values exactly as written.
+4. <format_spec>: binding format of the pack.
+
+## Users of the pack
+Nurses, reception, administration and finance staff: non-technical, under time pressure.
+
+## Step 1: schema
+For each of the five sections of <format_spec>, list the fields an entry needs, at most 8 per
+section. Example for a known issue: Art, status, since, solved, affected, symptom, cause status,
+workaround, what to report.
+
+## Step 2: configuration
+- One item per thing the team would plausibly have documented by Tag 3, 09:30: 50–70 items across
+  the five sections. Cover only what a team would plausibly have written down by then.
+- Each item fills the fields of its section's schema; leave a field out if the team would not know it yet.
+- Every field value has exactly one source:
+  - a fact ID from <fakten> (e.g. F012): the value exactly as written there
+  - change description: stated in <change_description>
+  - «allgemein»: general Windows, Microsoft 365 or Citrix knowledge, nothing organisation-specific
+  - «simuliert»: invented by you, because no input states it
+- Organisation-specific values (people's roles, teams, numbers, hours, mailbox and desktop names,
+  sites, which group works on which device, where a program runs, how-to steps specific to this
+  organisation, workarounds, status and times of known issues): from <fakten> where it has them;
+  otherwise invent them and mark them «simuliert».
+- Known issues: Art, status and times exactly as in <fakten>; add symptom, affected group, cause
+  status and workaround, marked «simuliert».
+- Close the gaps a writer would otherwise fill silently, e.g. which group works on which device,
+  which program runs in Citrix and which locally, contacts with numbers and hours, workarounds,
+  how-to steps.
+- Never contradict <change_description> or <fakten>. No named entity outside <fakten>; use a role
+  description ("vendor support") instead. No real names, no personal data, no data of residents,
+  no prices or contract details. Confidential contact numbers use the fictional mobile number
+  079 555 01 23.
+- Do not write entry texts yet. Do not write questions, test cases or example answers.
+
+# Example (format only)
+C014;Bekannte Probleme;Workaround;Im Citrix abmelden, 30 Sekunden warten, neu anmelden;«simuliert»
+
+# Sense check
+Before you start, summarise the task in three sentences and list up to five assumptions or missing
+facts. Then stop and wait for my answer.
+
+# Output (after my answer, in this order, nothing else)
+1. The schema in one fenced code block marked text: one line per section, "section: field, field, …".
+2. The configuration in one fenced code block marked csv, with the header line
+   item_id;section;field;value;source
+   - item_id C001, C002, …; an item has one row per field; section as in <format_spec>
+   - separator ";", no ";" inside values, one row per line
+3. "---" then counts: items per section; values per source (fact IDs, change description,
+   «allgemein», «simuliert»).

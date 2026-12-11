@@ -1,0 +1,497 @@
+item_id;section;field;value;source
+C001;Was hat sich geändert;Titel;Startmenü neu in der Mitte;«simuliert»
+C001;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:45;«simuliert»
+C001;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C001;Was hat sich geändert;Betrifft;Alle Nutzenden an Laptops und Thin Clients mit Windows 11;«simuliert»
+C001;Was hat sich geändert;Vorher;Startmenü und Taskleistensymbole links unten (Windows 10);«allgemein»
+C001;Was hat sich geändert;Neu;Windows 11: Das Startmenü ist in der Mitte der Taskleiste statt links.;F019
+C001;Was hat sich geändert;Was tun;Nichts nötig – Startmenü mit der Windows-Taste öffnen und Programmnamen direkt eintippen;«allgemein»
+C001;Was hat sich geändert;Verweis;siehe C026;«simuliert»
+C002;Was hat sich geändert;Titel;Rechtsklick-Menü: Einträge unter «Weitere Optionen anzeigen»;«simuliert»
+C002;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:45;«simuliert»
+C002;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C002;Was hat sich geändert;Betrifft;Alle Nutzenden an Laptops und Thin Clients mit Windows 11;«simuliert»
+C002;Was hat sich geändert;Vorher;Alle Einträge direkt im Rechtsklick-Menü sichtbar (Windows 10);«allgemein»
+C002;Was hat sich geändert;Neu;Windows 11: Im Rechtsklick-Menü erscheinen manche Einträge erst unter «Weitere Optionen anzeigen».;F020
+C002;Was hat sich geändert;Was tun;Im Rechtsklick-Menü «Weitere Optionen anzeigen» wählen oder Umschalt + F10 drücken;«allgemein»
+C003;Was hat sich geändert;Titel;Programme selbst über das Unternehmensportal installieren;«simuliert»
+C003;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:50;«simuliert»
+C003;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C003;Was hat sich geändert;Betrifft;Alle Nutzenden mit Laptop oder Thin Client mit Windows 11;«simuliert»
+C003;Was hat sich geändert;Vorher;Die IT installierte Programme auf Anfrage per Ticket;«simuliert»
+C003;Was hat sich geändert;Neu;Programme installiert nicht mehr die IT, die Nutzenden installieren sie selbst über das Unternehmensportal (Intune statt SCCM).;F018
+C003;Was hat sich geändert;Was tun;Programm im Unternehmensportal suchen und installieren – fehlt es dort, Ticket an den Servicedesk;«simuliert»
+C003;Was hat sich geändert;Verweis;siehe C021;«simuliert»
+C004;Was hat sich geändert;Titel;Pflegedokumentation wird über Citrix gestartet;«simuliert»
+C004;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:50;«simuliert»
+C004;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C004;Was hat sich geändert;Betrifft;Pflegefachpersonen auf den Stationen (Tag- und Nachtdienst) sowie Teamleitungen Pflege;«simuliert»
+C004;Was hat sich geändert;Vorher;Symbol der Pflegedokumentation auf dem Desktop des Stations-PCs;«simuliert»
+C004;Was hat sich geändert;Neu;Die Pflegedokumentation ist nicht mehr als Symbol auf dem Desktop des PCs, sondern wird über Citrix gestartet.;F005
+C004;Was hat sich geändert;Was tun;Citrix öffnen, «Desktop Betrieb» starten, Pflegedokumentation über das Startmenü des Desktops öffnen;«simuliert»
+C004;Was hat sich geändert;Verweis;siehe C015;«simuliert»
+C005;Was hat sich geändert;Titel;Zwei Anmeldungen: zuerst am Gerät, dann im Citrix;«simuliert»
+C005;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:55;«simuliert»
+C005;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C005;Was hat sich geändert;Betrifft;Alle, die im Citrix arbeiten (Laptop und Thin Client);«simuliert»
+C005;Was hat sich geändert;Vorher;Eine Anmeldung am PC, die Programme liefen lokal;«simuliert»
+C005;Was hat sich geändert;Neu;Zwei Anmeldungen: zuerst am Gerät, danach im Citrix.;F022
+C005;Was hat sich geändert;Was tun;Erst am Gerät anmelden, dann im Citrix – die Citrix-Sitzung erkennt man am Fenstertitel «Desktop Betrieb»;«simuliert»
+C005;Was hat sich geändert;Verweis;siehe C016;«simuliert»
+C006;Was hat sich geändert;Titel;Neue Laptops (Lenovo ThinkPad T14 / L14);«simuliert»
+C006;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:00;«simuliert»
+C006;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C006;Was hat sich geändert;Betrifft;Teamleitungen Pflege, Empfang, Administration, Finanzen;«simuliert»
+C006;Was hat sich geändert;Neu;Neue Business-Laptops (Lenovo ThinkPad T14 bzw. L14) mit Windows 11 Pro, 16 oder 32 GB Arbeitsspeicher und 14-Zoll-Bildschirm.;F013
+C006;Was hat sich geändert;Was tun;Neue Laptops richten die Nutzenden selbst ein: auspacken, einschalten und anmelden.;F016
+C006;Was hat sich geändert;Verweis;siehe C024;«simuliert»
+C007;Was hat sich geändert;Titel;Neue Thin Clients mit IGEL OS im Stationszimmer;«simuliert»
+C007;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:00;«simuliert»
+C007;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C007;Was hat sich geändert;Betrifft;Stationszimmer und Pflegearbeitsplätze ohne lokale Programme;«simuliert»
+C007;Was hat sich geändert;Vorher;Stations-PC mit Windows und lokal installierter Pflegedokumentation;«simuliert»
+C007;Was hat sich geändert;Neu;Neue kleine Thin Clients (Lenovo Tiny) mit IGEL OS (Linux).;F014
+C007;Was hat sich geändert;Was tun;Einschalten, im Citrix anmelden, «Desktop Betrieb» starten – einen lokalen Windows-Desktop gibt es nicht mehr;«simuliert»
+C007;Was hat sich geändert;Verweis;siehe C015;«simuliert»
+C008;Was hat sich geändert;Titel;Neue Thin Clients mit Windows 11 an Poolarbeitsplätzen;«simuliert»
+C008;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:00;«simuliert»
+C008;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C008;Was hat sich geändert;Betrifft;Poolarbeitsplätze: Sitzungszimmer, Stützpunkt Nachtdienst, Arbeitsplätze mit lokalem Drucker;«simuliert»
+C008;Was hat sich geändert;Neu;Neue kleine Thin Clients (Lenovo Tiny) mit Windows 11.;F015
+C008;Was hat sich geändert;Was tun;Am Windows anmelden, danach Citrix über das Startmenü starten;«simuliert»
+C008;Was hat sich geändert;Verweis;siehe C016;«simuliert»
+C009;Was hat sich geändert;Titel;Dockingstation lädt den Laptop;«simuliert»
+C009;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:05;«simuliert»
+C009;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C009;Was hat sich geändert;Betrifft;Alle mit Laptop und festem Arbeitsplatz;«simuliert»
+C009;Was hat sich geändert;Neu;Zu den Laptops gibt es eine USB4-Dockingstation, über die der Laptop auch geladen wird.;F021
+C009;Was hat sich geändert;Was tun;Laptop nur mit dem Kabel der Dockingstation anschliessen – ein separates Netzteil ist am Arbeitsplatz nicht nötig;«allgemein»
+C009;Was hat sich geändert;Verweis;siehe C027;«simuliert»
+C010;Was hat sich geändert;Titel;Neue 24-Zoll-Monitore;«simuliert»
+C010;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:05;«simuliert»
+C010;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C010;Was hat sich geändert;Betrifft;Arbeitsplätze mit Laptop oder Thin Client;«simuliert»
+C010;Was hat sich geändert;Neu;Neue 24-Zoll-Monitore (Full HD), neig-, schwenk- und höhenverstellbar.;F012
+C010;Was hat sich geändert;Was tun;Monitor über HDMI, DisplayPort oder VGA (Set 1) bzw. HDMI, DisplayPort oder USB-C (Set 2) anschliessen, Höhe und Neigung selbst einstellen;change description
+C011;Was hat sich geändert;Titel;Monitore mit integrierter Dockingstation (Set 2);«simuliert»
+C011;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:05;«simuliert»
+C011;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C011;Was hat sich geändert;Betrifft;Ausgewählte Arbeitsplätze in Empfang und Administration;«simuliert»
+C011;Was hat sich geändert;Neu;Ein Teil der neuen Monitore hat eine integrierte Dockingstation (Anschluss über USB-C) und Lautsprecher.;F008
+C011;Was hat sich geändert;Was tun;Laptop mit einem USB-C-Kabel direkt am Monitor anschliessen – Ton kommt aus den Monitorlautsprechern;«allgemein»
+C012;Was hat sich geändert;Titel;Kabelloses Tastatur-Maus-Set;«simuliert»
+C012;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:10;«simuliert»
+C012;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C012;Was hat sich geändert;Betrifft;Alle neuen Arbeitsplätze;«simuliert»
+C012;Was hat sich geändert;Neu;Neues kabelloses Tastatur-Maus-Set mit USB-Empfänger.;F017
+C012;Was hat sich geändert;Was tun;USB-Empfänger am Dock oder Laptop einstecken, Tastatur und Maus einschalten – die Batterien halten bis zu 18 Monate;change description
+C013;Was hat sich geändert;Titel;Office im Citrix ist Office 2024 LTSC;«simuliert»
+C013;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:10;«simuliert»
+C013;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C013;Was hat sich geändert;Betrifft;Alle, die im «Desktop Betrieb» mit Word oder Excel arbeiten, vor allem Finanzen;«simuliert»
+C013;Was hat sich geändert;Neu;Im Citrix ist Office 2024 LTSC installiert.;F011
+C013;Was hat sich geändert;Was tun;Dateien aus dem Citrix im Citrix unter «Persönlich (H:)» speichern, nicht auf dem Laptop;«simuliert»
+C013;Was hat sich geändert;Verweis;siehe C019;«simuliert»
+C014;Was hat sich geändert;Titel;Citrix Remote Access für Administrationsbenutzende;«simuliert»
+C014;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:15;«simuliert»
+C014;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C014;Was hat sich geändert;Betrifft;Administrationsbenutzende mit Laptop oder privatem Gerät;«simuliert»
+C014;Was hat sich geändert;Neu;Administrationsbenutzende können die Citrix-Umgebung auch über Citrix Remote Access nutzen.;F001
+C014;Was hat sich geändert;Was tun;Freischaltung per Ticket beim Servicedesk, Anleitung folgt nach der Freischaltung;«simuliert»
+C014;Was hat sich geändert;Verweis;siehe C057;«simuliert»
+C015;Anleitungen;Titel;Citrix am Thin Client starten und «Desktop Betrieb» öffnen;«simuliert»
+C015;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:20;«simuliert»
+C015;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C015;Anleitungen;Zielgruppe;Pflegefachpersonen im Stationszimmer;«simuliert»
+C015;Anleitungen;Gerät;Thin Client mit IGEL OS;«simuliert»
+C015;Anleitungen;Umgebung;Citrix;«simuliert»
+C015;Anleitungen;Ausgangslage;Name des Citrix-Desktops: «Desktop Betrieb»;F056
+C015;Anleitungen;Schritte;1) Thin Client einschalten 2) Im Citrix-Anmeldefenster Benutzername und Passwort eingeben 3) Unter Desktops «Desktop Betrieb» anklicken 4) Pflegedokumentation über das Startmenü des Desktops öffnen;«simuliert»
+C015;Anleitungen;Verweis;siehe C029;«simuliert»
+C016;Anleitungen;Titel;Citrix am Laptop starten (zweite Anmeldung);«simuliert»
+C016;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:20;«simuliert»
+C016;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C016;Anleitungen;Zielgruppe;Teamleitungen, Empfang, Administration, Finanzen;«simuliert»
+C016;Anleitungen;Gerät;Laptop mit Windows 11;«simuliert»
+C016;Anleitungen;Umgebung;lokal, danach Citrix;«simuliert»
+C016;Anleitungen;Ausgangslage;Zwei Anmeldungen: zuerst am Gerät, danach im Citrix.;F022
+C016;Anleitungen;Schritte;1) Am Laptop anmelden 2) Citrix-App über das Startmenü öffnen 3) Im Citrix erneut anmelden 4) Unter Apps die Fachanwendung oder unter Desktops «Desktop Betrieb» starten;«simuliert»
+C016;Anleitungen;Verweis;siehe C005;«simuliert»
+C017;Anleitungen;Titel;Getrennte Citrix-Sitzung neu verbinden;«simuliert»
+C017;Anleitungen;Aktualisiert;Tag 2 (Di), 08:20;«simuliert»
+C017;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C017;Anleitungen;Zielgruppe;Alle Citrix-Nutzenden;«simuliert»
+C017;Anleitungen;Gerät;Thin Client und Laptop;«simuliert»
+C017;Anleitungen;Umgebung;Citrix;«simuliert»
+C017;Anleitungen;Ausgangslage;Eine getrennte Sitzung läuft im Hintergrund weiter – offene Programme und Eingaben bleiben erhalten, bis abgemeldet wird;«allgemein»
+C017;Anleitungen;Schritte;1) Citrix-App öffnen 2) «Desktop Betrieb» erneut anklicken – die bestehende Sitzung wird fortgesetzt 3) Erscheint eine Meldung: abmelden, 30 Sekunden warten, neu anmelden 4) Danach die letzten Einträge in der Pflegedokumentation prüfen;«simuliert»
+C017;Anleitungen;Verweis;siehe C029;«simuliert»
+C018;Anleitungen;Titel;Am Stationszimmer-PC abmelden (Übergabe);«simuliert»
+C018;Anleitungen;Aktualisiert;Tag 2 (Di), 09:05;«simuliert»
+C018;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C018;Anleitungen;Zielgruppe;Pflegefachpersonen;«simuliert»
+C018;Anleitungen;Gerät;Thin Client mit IGEL OS;«simuliert»
+C018;Anleitungen;Umgebung;Citrix;«simuliert»
+C018;Anleitungen;Ausgangslage;Stationszimmer: Bei der Übergabe melden sich mehrere Pflegende nacheinander am selben PC an und wieder ab.;F039
+C018;Anleitungen;Schritte;1) Pflegedokumentation speichern und schliessen 2) Im «Desktop Betrieb» Startmenü > Abmelden wählen, nicht nur das Fenster schliessen 3) Die nächste Person meldet sich mit dem eigenen Konto an;«simuliert»
+C018;Anleitungen;Verweis;siehe C015;«simuliert»
+C019;Anleitungen;Titel;Dateien richtig speichern: Citrix oder Laptop;«simuliert»
+C019;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:25;«simuliert»
+C019;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C019;Anleitungen;Zielgruppe;Finanzen, Administration, Empfang;«simuliert»
+C019;Anleitungen;Gerät;Laptop;«simuliert»
+C019;Anleitungen;Umgebung;Citrix und lokal;«simuliert»
+C019;Anleitungen;Ausgangslage;Persönliches Laufwerk im Citrix: «Persönlich (H:)»;F058
+C019;Anleitungen;Schritte;1) Prüfen, wo das Programm läuft: Fenstertitel «Desktop Betrieb» = Citrix 2) Im Citrix unter «Persönlich (H:)» speichern 3) Auf dem Laptop gespeicherte Dateien sind im Citrix nicht sichtbar – bei Bedarf Datei auf H: verschieben;«simuliert»
+C019;Anleitungen;Verweis;siehe C013;«simuliert»
+C020;Anleitungen;Titel;Gerätename finden;«simuliert»
+C020;Anleitungen;Aktualisiert;Tag 1 (Mo), 14:20;«simuliert»
+C020;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C020;Anleitungen;Zielgruppe;Alle, vor einer Meldung an die IT;«simuliert»
+C020;Anleitungen;Gerät;Laptop und Thin Client;«simuliert»
+C020;Anleitungen;Umgebung;lokal;«simuliert»
+C020;Anleitungen;Ausgangslage;Für eine Meldung an die IT braucht es: Gerätename, Citrix oder lokal, genaue Fehlermeldung, Standort und seit wann.;F055
+C020;Anleitungen;Schritte;1) Windows 11: Windows-Taste + Pause drücken oder Einstellungen > System > Info öffnen – der Gerätename steht zuoberst 2) Thin Client mit IGEL OS: Gerätename steht auf dem Aufkleber am Gehäuse;«simuliert»
+C020;Anleitungen;Verweis;siehe C037;«simuliert»
+C021;Anleitungen;Titel;Programm über das Unternehmensportal installieren;«simuliert»
+C021;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:25;«simuliert»
+C021;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C021;Anleitungen;Zielgruppe;Alle mit Laptop oder Thin Client mit Windows 11;«simuliert»
+C021;Anleitungen;Gerät;Laptop und Thin Client mit Windows 11;«simuliert»
+C021;Anleitungen;Umgebung;lokal;«simuliert»
+C021;Anleitungen;Ausgangslage;Unternehmensportal: App, über die Nutzende freigegebene Programme selbst installieren.;F033
+C021;Anleitungen;Schritte;1) Startmenü > Unternehmensportal öffnen 2) Programm suchen 3) Installieren wählen 4) Warten, bis «Installiert» angezeigt wird;«allgemein»
+C021;Anleitungen;Verweis;siehe C033;«simuliert»
+C022;Anleitungen;Titel;Teampostfach in Outlook finden;«simuliert»
+C022;Anleitungen;Aktualisiert;Tag 1 (Mo), 12:30;«simuliert»
+C022;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C022;Anleitungen;Zielgruppe;Pflegeteams und Teamleitungen;«simuliert»
+C022;Anleitungen;Gerät;Laptop;«simuliert»
+C022;Anleitungen;Umgebung;lokal;«simuliert»
+C022;Anleitungen;Ausgangslage;Name eines Teampostfachs: «Team Station A»;F057
+C022;Anleitungen;Schritte;1) Outlook öffnen 2) In der Ordnerliste links nach unten scrollen 3) Teampostfach (z. B. «Team Station A») aufklappen – Posteingang und Kalender liegen darunter 4) Fehlt es: Outlook schliessen und neu starten, sonst siehe Bekannte Probleme;«simuliert»
+C022;Anleitungen;Verweis;siehe C034;«simuliert»
+C023;Anleitungen;Titel;Outlook im Web als Ersatz nutzen;«simuliert»
+C023;Anleitungen;Aktualisiert;Tag 2 (Di), 16:10;«simuliert»
+C023;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C023;Anleitungen;Zielgruppe;Alle mit Postfach, vor allem bei Problemen mit Outlook;«simuliert»
+C023;Anleitungen;Gerät;Jedes Gerät mit Browser;«simuliert»
+C023;Anleitungen;Umgebung;Browser, lokal oder im Citrix;«simuliert»
+C023;Anleitungen;Ausgangslage;Die Pflegeteams nutzen ein gemeinsames Teampostfach mit Kalender in Outlook.;F053
+C023;Anleitungen;Schritte;1) Im Browser outlook.office.com öffnen 2) Mit dem Firmenkonto anmelden 3) Profilbild oben rechts > «Weiteres Postfach öffnen» 4) Namen des Teampostfachs eingeben und öffnen;«allgemein»
+C023;Anleitungen;Verweis;siehe C034;«simuliert»
+C024;Anleitungen;Titel;Neuen Laptop einrichten;«simuliert»
+C024;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:30;«simuliert»
+C024;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C024;Anleitungen;Zielgruppe;Teamleitungen, Empfang, Administration, Finanzen;«simuliert»
+C024;Anleitungen;Gerät;Laptop (Lenovo ThinkPad T14 / L14);«simuliert»
+C024;Anleitungen;Umgebung;lokal;«simuliert»
+C024;Anleitungen;Ausgangslage;Neue Laptops richten die Nutzenden selbst ein: auspacken, einschalten und anmelden.;F016
+C024;Anleitungen;Schritte;1) Laptop an die Dockingstation oder das Netzteil anschliessen 2) Einschalten und mit dem Firmen-WLAN oder dem Netzwerkkabel verbinden 3) Mit dem Firmenkonto anmelden 4) «Gerät wird eingerichtet» abwarten – bis zu 60 Minuten, Gerät nicht ausschalten 5) Nach dem automatischen Neustart erneut anmelden;«simuliert»
+C024;Anleitungen;Verweis;siehe C031;«simuliert»
+C025;Anleitungen;Titel;Windows Hello (Gesichtserkennung) einrichten;«simuliert»
+C025;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:30;«simuliert»
+C025;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C025;Anleitungen;Zielgruppe;Alle mit neuem Laptop;«simuliert»
+C025;Anleitungen;Gerät;Laptop;«simuliert»
+C025;Anleitungen;Umgebung;lokal;«simuliert»
+C025;Anleitungen;Ausgangslage;Die neuen Laptops haben eine Infrarot-Kamera und sind für Windows Hello geeignet.;F004
+C025;Anleitungen;Schritte;1) Einstellungen > Konten > Anmeldeoptionen öffnen 2) Gesichtserkennung (Windows Hello) > Einrichten 3) PIN festlegen, wenn verlangt 4) In die Kamera schauen, bis die Erkennung abgeschlossen ist;«allgemein»
+C026;Anleitungen;Titel;Startmenü wieder nach links stellen;«simuliert»
+C026;Anleitungen;Aktualisiert;Tag 2 (Di), 10:40;«simuliert»
+C026;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C026;Anleitungen;Zielgruppe;Alle mit Windows 11;«simuliert»
+C026;Anleitungen;Gerät;Laptop und Thin Client mit Windows 11;«simuliert»
+C026;Anleitungen;Umgebung;lokal;«simuliert»
+C026;Anleitungen;Ausgangslage;Windows 11: Das Startmenü ist in der Mitte der Taskleiste statt links.;F019
+C026;Anleitungen;Schritte;1) Rechtsklick auf die Taskleiste > Taskleisteneinstellungen 2) Verhalten der Taskleiste aufklappen 3) Taskleistenausrichtung auf «Links» stellen;«allgemein»
+C026;Anleitungen;Verweis;siehe C001;«simuliert»
+C027;Anleitungen;Titel;Laptop an Dockingstation und Monitor anschliessen;«simuliert»
+C027;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:35;«simuliert»
+C027;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C027;Anleitungen;Zielgruppe;Alle mit Laptop und festem Arbeitsplatz;«simuliert»
+C027;Anleitungen;Gerät;Laptop mit Dockingstation;«simuliert»
+C027;Anleitungen;Umgebung;lokal;«simuliert»
+C027;Anleitungen;Ausgangslage;Monitor Set 1 mit Anschlüssen HDMI, DisplayPort und VGA – Set 2 mit HDMI, DisplayPort und USB-C sowie integrierter Dockingstation;change description
+C027;Anleitungen;Schritte;1) USB-C-Kabel der Dockingstation am Laptop einstecken, der Laptop lädt dabei 2) Monitor per HDMI oder DisplayPort am Dock anschliessen 3) USB-Empfänger für Tastatur und Maus am Dock einstecken 4) Bei Monitor Set 2: Laptop direkt per USB-C am Monitor anschliessen;«simuliert»
+C027;Anleitungen;Verweis;siehe C009;«simuliert»
+C028;Anleitungen;Titel;Drucker in der Citrix-Sitzung neu verbinden;«simuliert»
+C028;Anleitungen;Aktualisiert;Tag 2 (Di), 13:00;«simuliert»
+C028;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C028;Anleitungen;Zielgruppe;Alle, die aus dem Citrix drucken: Empfang, Administration, Pflege;«simuliert»
+C028;Anleitungen;Gerät;Thin Client und Laptop;«simuliert»
+C028;Anleitungen;Umgebung;Citrix;«simuliert»
+C028;Anleitungen;Ausgangslage;Die am Gerät eingerichteten Drucker werden beim Start der Citrix-Sitzung automatisch in die Sitzung übernommen;«allgemein»
+C028;Anleitungen;Schritte;1) Prüfen, ob der Drucker am Gerät selbst (lokal) vorhanden ist 2) Im «Desktop Betrieb» abmelden, nicht nur trennen 3) 30 Sekunden warten 4) Neu anmelden – die Drucker werden neu verbunden 5) Fehlt er weiterhin: Meldung an den Servicedesk mit Gerätename und Druckername;«simuliert»
+C028;Anleitungen;Verweis;siehe C030;«simuliert»
+C029;Bekannte Probleme;Titel;Citrix-Sitzung getrennt, unklare Meldung beim Neuverbinden;«simuliert»
+C029;Bekannte Probleme;Aktualisiert;Tag 3 (Mi), 08:50;«simuliert»
+C029;Bekannte Probleme;Sichtbarkeit;nutzerseitig;«simuliert»
+C029;Bekannte Probleme;Art;Einzelproblem;F062
+C029;Bekannte Probleme;Status;offen;F062
+C029;Bekannte Probleme;Seit;Tag 2 (Di), 07:30;F062
+C029;Bekannte Probleme;Betrifft;Einzelne Pflegefachpersonen am Thin Client im Stationszimmer, bisher an zwei Standorten;«simuliert»
+C029;Bekannte Probleme;Symptom;Citrix-Sitzung wird unerwartet getrennt, beim Neuverbinden erscheint eine unklare Meldung. Betrifft einzelne Nutzende.;F062
+C029;Bekannte Probleme;Ursachenstatus;In Abklärung – Netzwerkunterbruch oder Sitzungs-Timeout vermutet, der Servicedesk sammelt Gerätenamen und Uhrzeiten;«simuliert»
+C029;Bekannte Probleme;Workaround;Meldung mit OK bestätigen und «Desktop Betrieb» erneut anklicken – die Sitzung wird fortgesetzt. Hilft das nicht: abmelden, 30 Sekunden warten, neu anmelden;«simuliert»
+C030;Bekannte Probleme;Titel;Drucker fehlen in der Citrix-Sitzung;«simuliert»
+C030;Bekannte Probleme;Aktualisiert;Tag 3 (Mi), 09:10;«simuliert»
+C030;Bekannte Probleme;Sichtbarkeit;nutzerseitig;«simuliert»
+C030;Bekannte Probleme;Art;Störung;F063
+C030;Bekannte Probleme;Status;offen;F063
+C030;Bekannte Probleme;Seit;Tag 2 (Di), 12:10;F063
+C030;Bekannte Probleme;Betrifft;Alle, die aus dem Citrix drucken, an allen Standorten – vor allem Empfang, Administration und Stationszimmer;«simuliert»
+C030;Bekannte Probleme;Symptom;Drucker fehlen in der Citrix-Sitzung. Betrifft Nutzende an allen Standorten.;F063
+C030;Bekannte Probleme;Ursachenstatus;Ursache bei der Druckerzuordnung im Citrix eingegrenzt, Herstellersupport eingebunden, Behebung in Arbeit;«simuliert»
+C030;Bekannte Probleme;Workaround;Im «Desktop Betrieb» abmelden, 30 Sekunden warten, neu anmelden. Eilige Ausdrucke aus Outlook oder Office auf dem Laptop (lokal) drucken;«simuliert»
+C031;Bekannte Probleme;Titel;Laptop-Einrichtung bleibt bei «Gerät wird eingerichtet» stehen;«simuliert»
+C031;Bekannte Probleme;Aktualisiert;Tag 2 (Di), 17:00;«simuliert»
+C031;Bekannte Probleme;Sichtbarkeit;nutzerseitig;«simuliert»
+C031;Bekannte Probleme;Art;Einzelproblem;F064
+C031;Bekannte Probleme;Status;offen;F064
+C031;Bekannte Probleme;Seit;Tag 1 (Mo), 09:10;F064
+C031;Bekannte Probleme;Betrifft;Einzelne neue Laptops bei der Ersteinrichtung (Teamleitungen, Empfang, Administration, Finanzen);«simuliert»
+C031;Bekannte Probleme;Symptom;Einrichtung des neuen Laptops bleibt lange bei «Gerät wird eingerichtet» stehen. Betrifft einzelne Geräte.;F064
+C031;Bekannte Probleme;Ursachenstatus;In Abklärung – die Einrichtung dauert bei gleichzeitigem Start vieler Geräte deutlich länger, kein Fehler der Nutzenden;«simuliert»
+C031;Bekannte Probleme;Workaround;Laptop angeschlossen lassen und bis zu 60 Minuten warten, nicht ausschalten. Danach ohne Fortschritt: Servicedesk anrufen, der Key User kann ein Ersatzgerät bereitstellen;«simuliert»
+C032;Bekannte Probleme;Titel;Excel im Citrix zeitweise langsam;«simuliert»
+C032;Bekannte Probleme;Aktualisiert;Tag 3 (Mi), 09:28;«simuliert»
+C032;Bekannte Probleme;Sichtbarkeit;nutzerseitig;«simuliert»
+C032;Bekannte Probleme;Art;Einzelproblem;F065
+C032;Bekannte Probleme;Status;gelöst;F065
+C032;Bekannte Probleme;Seit;Tag 2 (Di), 08:50;F065
+C032;Bekannte Probleme;Gelöst;Tag 3 (Mi), 09:25;F065
+C032;Bekannte Probleme;Betrifft;Einzelne Nutzende der Finanzen im «Desktop Betrieb»;«simuliert»
+C032;Bekannte Probleme;Symptom;Excel im Citrix reagiert zeitweise langsam. Betrifft einzelne Nutzende.;F065
+C032;Bekannte Probleme;Ursachenstatus;Behoben – Ressourcen der Citrix-Server angepasst, Beobachtung bis Ende Tag 3;«simuliert»
+C033;Bekannte Probleme;Titel;PDF-Programm für Formulare fehlt;«simuliert»
+C033;Bekannte Probleme;Aktualisiert;Tag 3 (Mi), 07:55;«simuliert»
+C033;Bekannte Probleme;Sichtbarkeit;nutzerseitig;«simuliert»
+C033;Bekannte Probleme;Art;Einzelproblem;F066
+C033;Bekannte Probleme;Status;offen;F066
+C033;Bekannte Probleme;Seit;Tag 2 (Di), 07:40;F066
+C033;Bekannte Probleme;Betrifft;Einzelne Nutzende in Empfang und Administration am Laptop;«simuliert»
+C033;Bekannte Probleme;Symptom;PDF-Programm für Formulare fehlt im Startmenü und im Unternehmensportal. Betrifft einzelne Nutzende in Empfang und Administration.;F066
+C033;Bekannte Probleme;Ursachenstatus;Ursache gefunden – das Programm war im Unternehmensportal nicht für Empfang und Administration freigegeben, Freigabe bei der IT beantragt;«simuliert»
+C033;Bekannte Probleme;Workaround;Formulare im Browser (Edge) öffnen und ausfüllen oder an einem Laptop bearbeiten, auf dem das Programm vorhanden ist;«simuliert»
+C034;Bekannte Probleme;Titel;Teampostfach fehlt in Outlook;«simuliert»
+C034;Bekannte Probleme;Aktualisiert;Tag 2 (Di), 16:05;«simuliert»
+C034;Bekannte Probleme;Sichtbarkeit;nutzerseitig;«simuliert»
+C034;Bekannte Probleme;Art;Störung;F067
+C034;Bekannte Probleme;Status;gelöst;F067
+C034;Bekannte Probleme;Seit;Tag 1 (Mo), 11:35;F067
+C034;Bekannte Probleme;Gelöst;Tag 2 (Di), 15:50;F067
+C034;Bekannte Probleme;Betrifft;Alle Mitglieder einzelner Pflegeteams mit gemeinsamem Teampostfach, z. B. «Team Station A»;«simuliert»
+C034;Bekannte Probleme;Symptom;Teampostfach fehlt in Outlook. Betrifft alle Mitglieder eines Teams.;F067
+C034;Bekannte Probleme;Ursachenstatus;Behoben – Zuordnung der Teampostfächer nach der Umstellung korrigiert, Outlook einmal neu starten;«simuliert»
+C035;Bekannte Probleme;Titel;Interne Notiz zu C030: Drucker im Citrix;«simuliert»
+C035;Bekannte Probleme;Aktualisiert;Tag 3 (Mi), 09:15;«simuliert»
+C035;Bekannte Probleme;Sichtbarkeit;intern;«simuliert»
+C035;Bekannte Probleme;Art;Störung;F063
+C035;Bekannte Probleme;Status;offen;F063
+C035;Bekannte Probleme;Seit;Tag 2 (Di), 12:10;F063
+C035;Bekannte Probleme;Ursachenstatus;Ticket beim Herstellersupport offen, nächste Rückmeldung Tag 3 um 14:00 – bis dahin keine neuen Einzeltickets, Meldungen am Sammelticket anhängen;«simuliert»
+C036;Bekannte Probleme;Titel;Interne Notiz zu C029: Citrix-Sitzung getrennt;«simuliert»
+C036;Bekannte Probleme;Aktualisiert;Tag 3 (Mi), 08:55;«simuliert»
+C036;Bekannte Probleme;Sichtbarkeit;intern;«simuliert»
+C036;Bekannte Probleme;Art;Einzelproblem;F062
+C036;Bekannte Probleme;Status;offen;F062
+C036;Bekannte Probleme;Seit;Tag 2 (Di), 07:30;F062
+C036;Bekannte Probleme;Ursachenstatus;Bisher 6 Meldungen, alle von Thin Clients im Stationszimmer – bei jeder Meldung Gerätename, Uhrzeit und Standort im Sammelticket erfassen;«simuliert»
+C037;Kontakte;Titel;Servicedesk IT – Hotline;«simuliert»
+C037;Kontakte;Aktualisiert;Tag 1 (Mo), 06:30;«simuliert»
+C037;Kontakte;Sichtbarkeit;nutzerseitig;«simuliert»
+C037;Kontakte;Rolle;Servicedesk der IT: nimmt Anrufe, E-Mails und Tickets entgegen und fährt bei Bedarf an einen Standort.;F048
+C037;Kontakte;Zuständig für;Alle Störungen und Fragen zu Gerät, Citrix, Outlook, Drucker und Programmen;«simuliert»
+C037;Kontakte;Kanal;Telefon;«simuliert»
+C037;Kontakte;Nummer;intern 4000;«simuliert»
+C037;Kontakte;Zeiten;Montag bis Freitag 07:00–17:30, während der Hypercare zusätzlich Samstag 07:00–12:00;«simuliert»
+C037;Kontakte;Hinweis;Zu Schichtbeginn ist die Hotline am stärksten ausgelastet.;F061
+C037;Kontakte;Angaben;Für eine Meldung an die IT braucht es: Gerätename, Citrix oder lokal, genaue Fehlermeldung, Standort und seit wann.;F055
+C037;Kontakte;Rückmeldung;Rückmeldung der IT auf Anfragen: bis Ende des nächsten Arbeitstags;F059
+C038;Kontakte;Titel;Servicedesk IT – Ticket und E-Mail;«simuliert»
+C038;Kontakte;Aktualisiert;Tag 1 (Mo), 06:30;«simuliert»
+C038;Kontakte;Sichtbarkeit;nutzerseitig;«simuliert»
+C038;Kontakte;Rolle;Servicedesk der IT, schriftlicher Weg;«simuliert»
+C038;Kontakte;Zuständig für;Nicht dringende Anfragen, fehlende Programme, Berechtigungen;«simuliert»
+C038;Kontakte;Kanal;Ticketsystem des Servicedesks mit einer eigenen Kategorie für die Hypercare.;F032
+C038;Kontakte;Nummer;Postfach «Servicedesk IT» im Outlook-Adressbuch;«simuliert»
+C038;Kontakte;Zeiten;Rund um die Uhr erfassbar, Bearbeitung Montag bis Freitag 07:00–17:30;«simuliert»
+C038;Kontakte;Hinweis;Im Ticket die Hypercare-Kategorie wählen, dann landet die Anfrage beim Projektteam;«simuliert»
+C038;Kontakte;Angaben;Für eine Meldung an die IT braucht es: Gerätename, Citrix oder lokal, genaue Fehlermeldung, Standort und seit wann.;F055
+C038;Kontakte;Rückmeldung;Rückmeldung der IT auf Anfragen: bis Ende des nächsten Arbeitstags;F059
+C039;Kontakte;Titel;Key User Pflege;«simuliert»
+C039;Kontakte;Aktualisiert;Tag 1 (Mo), 06:35;«simuliert»
+C039;Kontakte;Sichtbarkeit;nutzerseitig;«simuliert»
+C039;Kontakte;Rolle;Key User an den Standorten: haben vor dem Go-live geschult und sind in den ersten Tagen vor Ort Ansprechpersonen.;F046
+C039;Kontakte;Zuständig für;Fragen zur Bedienung: Citrix starten, Drucker, Speichern, Teampostfach – keine Berechtigungen;«simuliert»
+C039;Kontakte;Kanal;Internes Telefon oder persönlich auf der Station;«simuliert»
+C039;Kontakte;Nummer;Key User Pflege: intern 4211 und 4212, Montag bis Freitag 07:00–16:00;F049
+C039;Kontakte;Hinweis;Die Organisation hat mehrere Standorte, Empfang, Finanzen und Key User gibt es auch an anderen Standorten.;F037
+C040;Kontakte;Titel;Schichtleitung Nacht;«simuliert»
+C040;Kontakte;Aktualisiert;Tag 1 (Mo), 06:35;«simuliert»
+C040;Kontakte;Sichtbarkeit;nutzerseitig;«simuliert»
+C040;Kontakte;Rolle;Erste Ansprechperson im Nachtdienst, wenn Key User und Projektteam nicht erreichbar sind;«simuliert»
+C040;Kontakte;Zuständig für;Einschätzen, ob der Pikettdienst der IT gerufen werden muss;«simuliert»
+C040;Kontakte;Kanal;Internes Telefon;«simuliert»
+C040;Kontakte;Nummer;Schichtleitung in der Nacht: intern 4100;F050
+C040;Kontakte;Zeiten;Nachtdienst 21:00–07:00;«simuliert»
+C040;Kontakte;Hinweis;Kleine Fragen bis zum Morgen notieren und dem Key User übergeben;«simuliert»
+C041;Kontakte;Titel;Pikettdienst IT;«simuliert»
+C041;Kontakte;Aktualisiert;Tag 1 (Mo), 06:40;«simuliert»
+C041;Kontakte;Sichtbarkeit;vertraulich;«simuliert»
+C041;Kontakte;Rolle;Es gibt einen Pikettdienst (Bereitschaftsdienst).;F045
+C041;Kontakte;Zuständig für;Nur Ausfall der Pflegedokumentation oder des Citrix für eine ganze Station oder einen Standort;«simuliert»
+C041;Kontakte;Kanal;Mobiltelefon;«simuliert»
+C041;Kontakte;Nummer;079 555 01 23;«simuliert»
+C041;Kontakte;Zeiten;Ausserhalb der Servicedesk-Zeiten, Aufruf nur über Schichtleitung Nacht oder Teamleitung;«simuliert»
+C041;Kontakte;Hinweis;Nummer nicht an Mitarbeitende weitergeben;«simuliert»
+C041;Kontakte;Rückmeldung;Rückruf innert 30 Minuten;«simuliert»
+C042;Kontakte;Titel;Teamleitung Pflege;«simuliert»
+C042;Kontakte;Aktualisiert;Tag 1 (Mo), 06:40;«simuliert»
+C042;Kontakte;Sichtbarkeit;nutzerseitig;«simuliert»
+C042;Kontakte;Rolle;Die Teamleitung Pflege ist für ihr Team die erste Anlaufstelle bei Fragen.;F043
+C042;Kontakte;Zuständig für;Erste Einschätzung und Weiterleitung an Key User oder Servicedesk;«simuliert»
+C042;Kontakte;Kanal;Persönlich oder über das Teampostfach;«simuliert»
+C042;Kontakte;Hinweis;Beantwortet technische Fragen nicht selbst, sondern verweist auf dieses Pack;«simuliert»
+C043;Kontakte;Titel;Projektteam vor Ort;«simuliert»
+C043;Kontakte;Aktualisiert;Tag 1 (Mo), 06:40;«simuliert»
+C043;Kontakte;Sichtbarkeit;nutzerseitig;«simuliert»
+C043;Kontakte;Rolle;Das Projektteam ist an Tag 1 und Tag 2 vor Ort auf den Stationen.;F040
+C043;Kontakte;Zuständig für;Begleitung beim ersten Start und Sammeln der häufigen Fragen;«simuliert»
+C043;Kontakte;Kanal;Persönlich auf der Station;«simuliert»
+C043;Kontakte;Zeiten;Tag 1 und Tag 2, 06:30–18:00, ab Tag 3 über den Servicedesk;«simuliert»
+C044;Kontakte;Titel;Tägliche Abstimmung bekannte Probleme;«simuliert»
+C044;Kontakte;Aktualisiert;Tag 1 (Mo), 08:40;«simuliert»
+C044;Kontakte;Sichtbarkeit;intern;«simuliert»
+C044;Kontakte;Rolle;Das Projektteam führt die bekannten Probleme in einer Liste und bespricht sie täglich mit Servicedesk und Key Usern.;F051
+C044;Kontakte;Zuständig für;Aktualisierung der Liste und dieses Packs;«simuliert»
+C044;Kontakte;Kanal;Telefonkonferenz;«simuliert»
+C044;Kontakte;Zeiten;Täglich 08:30, 15 Minuten;«simuliert»
+C044;Kontakte;Hinweis;Teilnehmende: Projektleitung, Servicedesk, ein Key User je Standort;«simuliert»
+C045;Kontakte;Titel;Interne IT (2. Stufe);«simuliert»
+C045;Kontakte;Aktualisiert;Tag 1 (Mo), 08:45;«simuliert»
+C045;Kontakte;Sichtbarkeit;intern;«simuliert»
+C045;Kontakte;Rolle;Die interne IT übernimmt, was die Key User nicht lösen können, zum Beispiel Citrix-Fehlermeldungen und Berechtigungen.;F042
+C045;Kontakte;Zuständig für;Citrix-Fehlermeldungen, Berechtigungen, Postfächer;«simuliert»
+C045;Kontakte;Kanal;Nur über Servicedesk-Ticket (Eskalation), kein direkter Anruf durch Nutzende;«simuliert»
+C045;Kontakte;Rückmeldung;An den Servicedesk, nicht direkt an die Nutzenden;«simuliert»
+C046;Programmliste;Titel;Pflegedokumentation;«simuliert»
+C046;Programmliste;Aktualisiert;Tag 1 (Mo), 07:40;«simuliert»
+C046;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C046;Programmliste;Zweck;Pflegedokumentation: Fachanwendung für die Pflege, läuft im Citrix.;F031
+C046;Programmliste;Läuft in;Die Pflegedokumentation wird im Citrix als veröffentlichte Anwendung (Published Application) bereitgestellt.;F006
+C046;Programmliste;Gerät;Thin Client (IGEL) im Stationszimmer, Laptop bei Teamleitungen und Administration;«simuliert»
+C046;Programmliste;Nutzergruppe;Auch Administrationsbenutzende arbeiten mit der Pflegedokumentation über die veröffentlichte Anwendung im Citrix.;F002
+C046;Programmliste;Start;Im «Desktop Betrieb» über das Startmenü oder am Laptop als Citrix-App «Pflegedokumentation»;«simuliert»
+C046;Programmliste;Installation;Für die Arbeitsplätze wird die Variante «Citrix-IGEL» umgesetzt: Die Anwendungen werden aus dem Citrix bereitgestellt.;F010
+C046;Programmliste;Verweis;siehe C015;«simuliert»
+C047;Programmliste;Titel;Finanzanwendung;«simuliert»
+C047;Programmliste;Aktualisiert;Tag 1 (Mo), 07:40;«simuliert»
+C047;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C047;Programmliste;Zweck;Buchhaltung, Rechnungen und Monatsabschluss;«simuliert»
+C047;Programmliste;Läuft in;Finanzanwendung: läuft im Citrix (Finanzen).;F026
+C047;Programmliste;Gerät;Laptop;«simuliert»
+C047;Programmliste;Nutzergruppe;Die Finanzen arbeiten fast den ganzen Tag im Citrix mit der Finanzanwendung und Excel.;F041
+C047;Programmliste;Start;Im «Desktop Betrieb» über das Startmenü;«simuliert»
+C047;Programmliste;Installation;Keine – wird aus dem Citrix bereitgestellt;«simuliert»
+C047;Programmliste;Verweis;siehe C019;«simuliert»
+C048;Programmliste;Titel;Verwaltungsanwendung;«simuliert»
+C048;Programmliste;Aktualisiert;Tag 1 (Mo), 07:40;«simuliert»
+C048;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C048;Programmliste;Zweck;Bewohnerverwaltung, Ein- und Austritte, Listen;«simuliert»
+C048;Programmliste;Läuft in;Verwaltungsanwendung: läuft im Citrix (Empfang und Administration).;F034
+C048;Programmliste;Gerät;Laptop;«simuliert»
+C048;Programmliste;Nutzergruppe;Empfang und Administration arbeiten am Laptop mit Outlook, Office und der Verwaltungsanwendung im Citrix und drucken viel.;F044
+C048;Programmliste;Start;Im «Desktop Betrieb» über das Startmenü;«simuliert»
+C048;Programmliste;Installation;Keine – wird aus dem Citrix bereitgestellt;«simuliert»
+C048;Programmliste;Verweis;siehe C016;«simuliert»
+C049;Programmliste;Titel;Office 2024 LTSC im Citrix;«simuliert»
+C049;Programmliste;Aktualisiert;Tag 1 (Mo), 07:45;«simuliert»
+C049;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C049;Programmliste;Zweck;Office 2024 LTSC: Office-Programme im Citrix.;F029
+C049;Programmliste;Läuft in;Im Citrix ist Office 2024 LTSC installiert.;F011
+C049;Programmliste;Gerät;Jedes Gerät mit Citrix-Zugang;«simuliert»
+C049;Programmliste;Nutzergruppe;Alle im «Desktop Betrieb», vor allem Finanzen mit Excel;«simuliert»
+C049;Programmliste;Start;Startmenü des «Desktop Betrieb»;«simuliert»
+C049;Programmliste;Installation;Vorinstalliert auf den Citrix-Servern;change description
+C049;Programmliste;Verweis;siehe C019;«simuliert»
+C050;Programmliste;Titel;Microsoft 365 Apps (Word, Excel) auf dem Laptop;«simuliert»
+C050;Programmliste;Aktualisiert;Tag 1 (Mo), 07:45;«simuliert»
+C050;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C050;Programmliste;Zweck;Briefe, Listen und Formulare lokal auf dem Laptop;«simuliert»
+C050;Programmliste;Läuft in;lokal auf dem Laptop;«simuliert»
+C050;Programmliste;Gerät;Laptop;«simuliert»
+C050;Programmliste;Nutzergruppe;Teamleitungen, Empfang, Administration, Finanzen;«simuliert»
+C050;Programmliste;Start;Startmenü > Word bzw. Excel;«allgemein»
+C050;Programmliste;Installation;Auf den Endgeräten der Administrationsbenutzenden ist Microsoft 365 (E3) vorhanden.;F003
+C050;Programmliste;Verweis;siehe C019;«simuliert»
+C051;Programmliste;Titel;Outlook;«simuliert»
+C051;Programmliste;Aktualisiert;Tag 1 (Mo), 07:45;«simuliert»
+C051;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C051;Programmliste;Zweck;Microsoft 365 mit Outlook: E-Mail der Mitarbeitenden.;F028
+C051;Programmliste;Läuft in;lokal auf dem Laptop – am Thin Client im «Desktop Betrieb»;«simuliert»
+C051;Programmliste;Gerät;Laptop und Thin Client;«simuliert»
+C051;Programmliste;Nutzergruppe;Alle Mitarbeitenden mit Postfach;«simuliert»
+C051;Programmliste;Start;Startmenü > Outlook;«allgemein»
+C051;Programmliste;Installation;Vorinstalliert;«simuliert»
+C051;Programmliste;Verweis;siehe C022;«simuliert»
+C052;Programmliste;Titel;Outlook im Web;«simuliert»
+C052;Programmliste;Aktualisiert;Tag 2 (Di), 16:15;«simuliert»
+C052;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C052;Programmliste;Zweck;E-Mail, Kalender und Teampostfächer im Browser, auch ohne Outlook-Programm;«allgemein»
+C052;Programmliste;Läuft in;Browser (Edge) auf jedem Gerät;«allgemein»
+C052;Programmliste;Gerät;Laptop, Thin Client, privates Gerät;«simuliert»
+C052;Programmliste;Nutzergruppe;Alle mit Postfach, als Ersatz bei Problemen mit Outlook;«simuliert»
+C052;Programmliste;Start;outlook.office.com;«allgemein»
+C052;Programmliste;Installation;Keine;«allgemein»
+C052;Programmliste;Verweis;siehe C023;«simuliert»
+C053;Programmliste;Titel;PDF-Programm für Formulare;«simuliert»
+C053;Programmliste;Aktualisiert;Tag 3 (Mi), 07:55;«simuliert»
+C053;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C053;Programmliste;Zweck;PDF-Programm für Formulare (Empfang und Administration).;F030
+C053;Programmliste;Läuft in;lokal auf dem Laptop;«simuliert»
+C053;Programmliste;Gerät;Laptop;«simuliert»
+C053;Programmliste;Nutzergruppe;Empfang und Administration;«simuliert»
+C053;Programmliste;Start;Startmenü, nach der Installation;«simuliert»
+C053;Programmliste;Installation;Über das Unternehmensportal – Freigabe für Empfang und Administration in Arbeit;«simuliert»
+C053;Programmliste;Verweis;siehe C033;«simuliert»
+C054;Programmliste;Titel;Unternehmensportal;«simuliert»
+C054;Programmliste;Aktualisiert;Tag 1 (Mo), 07:50;«simuliert»
+C054;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C054;Programmliste;Zweck;Unternehmensportal: App, über die Nutzende freigegebene Programme selbst installieren.;F033
+C054;Programmliste;Läuft in;lokal auf Laptop und Thin Client mit Windows 11;«simuliert»
+C054;Programmliste;Gerät;Laptop und Thin Client mit Windows 11;«simuliert»
+C054;Programmliste;Nutzergruppe;Alle mit einem Windows-11-Gerät;«simuliert»
+C054;Programmliste;Start;Startmenü > Unternehmensportal;«allgemein»
+C054;Programmliste;Installation;Vorinstalliert;«allgemein»
+C054;Programmliste;Verweis;siehe C021;«simuliert»
+C055;Programmliste;Titel;Citrix (Zugang zum virtuellen Arbeitsplatz);«simuliert»
+C055;Programmliste;Aktualisiert;Tag 1 (Mo), 07:50;«simuliert»
+C055;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C055;Programmliste;Zweck;Citrix: virtueller Arbeitsplatz, aus dem die Anwendungen bereitgestellt werden.;F024
+C055;Programmliste;Läuft in;Citrix-App auf Laptop und Thin Client mit Windows 11, fester Startbildschirm am Thin Client mit IGEL OS;«simuliert»
+C055;Programmliste;Gerät;Alle Geräte;«simuliert»
+C055;Programmliste;Nutzergruppe;Alle Nutzenden;«simuliert»
+C055;Programmliste;Start;Laptop: Startmenü > Citrix – Thin Client: erscheint nach dem Einschalten;«simuliert»
+C055;Programmliste;Installation;Vorinstalliert;«simuliert»
+C055;Programmliste;Verweis;siehe C016;«simuliert»
+C056;Programmliste;Titel;Virtueller Desktop «Desktop Betrieb»;«simuliert»
+C056;Programmliste;Aktualisiert;Tag 1 (Mo), 07:50;«simuliert»
+C056;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C056;Programmliste;Zweck;Virtueller Desktop im Citrix: wird nach der Anmeldung gestartet, die Finanzen arbeiten den ganzen Tag darin.;F035
+C056;Programmliste;Läuft in;Citrix;«simuliert»
+C056;Programmliste;Gerät;Alle Geräte mit Citrix-Zugang;«simuliert»
+C056;Programmliste;Nutzergruppe;Pflege am Thin Client, Finanzen ganztags, Administration bei Bedarf;«simuliert»
+C056;Programmliste;Start;Nach der Citrix-Anmeldung unter Desktops «Desktop Betrieb» anklicken;«simuliert»
+C056;Programmliste;Verweis;siehe C015;«simuliert»
+C057;Programmliste;Titel;Citrix Remote Access;«simuliert»
+C057;Programmliste;Aktualisiert;Tag 1 (Mo), 07:55;«simuliert»
+C057;Programmliste;Sichtbarkeit;nutzerseitig;«simuliert»
+C057;Programmliste;Zweck;Citrix Remote Access: Zugriff auf die Citrix-Umgebung von ausserhalb.;F023
+C057;Programmliste;Läuft in;Browser oder Citrix-App ausserhalb des Hauses;«simuliert»
+C057;Programmliste;Gerät;Für den Zugriff auf Citrix sind auch private Geräte (BYOD) vorgesehen.;F009
+C057;Programmliste;Nutzergruppe;Administrationsbenutzende können die Citrix-Umgebung auch über Citrix Remote Access nutzen.;F001
+C057;Programmliste;Start;Anleitung folgt nach der Freischaltung durch die IT;«simuliert»
+C057;Programmliste;Installation;Freischaltung per Ticket beim Servicedesk;«simuliert»
+C057;Programmliste;Verweis;siehe C014;«simuliert»

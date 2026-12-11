@@ -1,0 +1,87 @@
+# Floorwalker CI: locked install, frozen-pack checks, lint and tests (no API key, no model
+# download), a build of the page, and a build of the container image, which is not published.
+name: sai1
+
+on:
+  push:
+    paths: ["sai1/**", "Hypercare_Pack_B_v2.0/**", ".dockerignore", ".github/workflows/sai1.yml"]
+  pull_request:
+    paths: ["sai1/**", "Hypercare_Pack_B_v2.0/**", ".dockerignore", ".github/workflows/sai1.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - name: Install Python 3.12 and the locked dependencies (sai1/requirements-dev.txt)
+        working-directory: sai1
+        run: |
+          uv venv --python 3.12
+          uv pip sync requirements-dev.txt
+      - name: Pack B is unchanged since the freeze
+        working-directory: Hypercare_Pack_B_v2.0
+        run: ../sai1/.venv/bin/python tools/verify_freeze.py
+      - name: Pack format check
+        working-directory: Hypercare_Pack_B_v2.0
+        run: |
+          ../sai1/.venv/bin/python tools/pack_check.py pack_b_v2 --require-art --snapshot 3 09:30 --max-chars 30000
+          ../sai1/.venv/bin/python tools/pack_check.py pack_b_v2_base --require-art --snapshot 3 09:30 --max-chars 30000
+      - name: Lint (sai1/ruff.toml)
+        working-directory: sai1
+        run: .venv/bin/ruff check .
+      - name: Tests
+        working-directory: sai1
+        run: .venv/bin/python -m pytest -q
+
+  # The image and python app.py serve the committed frontend/dist/, so it has to be the
+  # build of frontend/src/.
+  page:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sai1/frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: sai1/frontend/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: sai1/frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Type check and build
+        run: pnpm build
+      - name: frontend/dist/ is the committed build
+        run: |
+          git status --porcelain --ignored -- dist
+          test -z "$(git status --porcelain --ignored -- dist)"
+
+  # Built with the same commands as on the server, so a change that breaks the image
+  # fails here. .env is the example file and holds no key.
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image (CPU-only lock; the build checks the pack's freeze)
+        working-directory: sai1
+        run: |
+          cp .env.example .env
+          docker compose build
+      - name: The image runs as a non-root user, without CUDA, reads the pack and has the page
+        working-directory: sai1
+        run: |
+          docker compose run --rm -T app python -c "
+          import os, torch
+          from rag.documents import load_documents
+          import app
+          assert os.getuid() != 0, 'runs as root'
+          assert torch.__version__.endswith('+cpu') and not torch.cuda.is_available()
+          assert len(load_documents()) == 56, 'pack B has 56 entries'
+          assert (app.PAGE_DIR / 'index.html').exists(), 'no built page'
+          "

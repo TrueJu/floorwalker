@@ -1,0 +1,6 @@
+plan: gen_log_v2/01_plan.md · 52 entries · per section: {'WG': 12, 'AN': 14, 'KP': 7, 'KO': 7, 'PL': 12}
+lengths: very short: 17 (33%, target 33%) · medium: 26 (50%, target 50%) · long: 9 (17%, target 17%)
+visibility: {'nutzerseitig': 49, 'intern': 2, 'vertraulich': 1}
+written by: {'project lead': 31, 'key user': 5, 'service desk': 16}
+audience: {'all': 31, 'care': 12, 'finance': 4, 'reception and administration': 5}
+errors: none

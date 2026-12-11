@@ -1,0 +1,6 @@
+Alle Sektionen (Metadaten gemäss format_spec): Titel, Aktualisiert, Sichtbarkeit
+Was hat sich geändert: Betrifft, Vorher, Neu, Was tun, Verweis
+Anleitungen: Zielgruppe, Gerät, Umgebung, Ausgangslage, Schritte, Verweis
+Bekannte Probleme: Art, Status, Seit, Gelöst, Betrifft, Symptom, Ursachenstatus, Workaround
+Kontakte: Rolle, Zuständig für, Kanal, Nummer, Zeiten, Hinweis, Angaben, Rückmeldung
+Programmliste: Zweck, Läuft in, Gerät, Nutzergruppe, Start, Installation, Verweis

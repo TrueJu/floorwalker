@@ -1,0 +1,19 @@
+# Archives
+*.zip
+
+# Build output; sai1/frontend/dist/ is committed (see its .gitignore)
+dist/
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

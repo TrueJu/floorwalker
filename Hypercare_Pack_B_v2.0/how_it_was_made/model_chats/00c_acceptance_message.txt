@@ -1,0 +1,3 @@
+The configuration has been checked by the pre-registered rule.
+All rows are accepted.
+From now on, the configuration as you gave it, without any rows listed above, is the only source for organisation-specific content, together with <change_description> and <format_spec>. Refer to it as <konfiguration>.

@@ -1,0 +1,14 @@
+# Role
+You are the hypercare lead and must publish this pack today.
+# Objective
+Review the pack once before publishing.
+# Details
+Check only: contradictions between entries (except the entries in the imperfection key), technical
+plausibility for Windows 11, Intune Company Portal, Exchange Online and Citrix, format violations,
+and language that non-technical care staff would not understand. Do not add topics and do not touch
+the entries in the imperfection key.
+Output a table: entry ID | problem | evidence | fix (exact old text → new text).
+# Example (format only)
+| KP-xx | <problem> | «<quote>» | «<old>» → «<new>» |
+# Sense check
+Start with one sentence on what you will and will not check.

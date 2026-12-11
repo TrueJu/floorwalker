@@ -1,0 +1,3 @@
+node_modules/
+# the built page is committed (the root .gitignore ignores dist/)
+!dist/

@@ -1,0 +1,13 @@
+Fidelity rules are broken in your pack. Correct only the entries below and change nothing else.
+
+{ERRORS}
+
+Organisation-specific values come only from <konfiguration> and <fakten>. Keep everything else
+unchanged: the plan; the length, author, audience, "Aktualisiert" time and visibility of each entry;
+and all other entries.
+
+# Output (in this order, nothing else)
+1. The corrected entries, strictly per <format_spec>, grouped by file: each file's entries in their
+   own fenced code block marked markdown, with the file name on the line just before the block.
+2. "---" then the provenance rows of these entries in one fenced code block marked text:
+   entry ID | configuration item IDs used.

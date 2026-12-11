@@ -1,0 +1,5 @@
+{
+  "source": "gen_log_v2/03_imperfections_copy.txt (model's key, IDs taken over unchanged)",
+  "outdated": [["KO-01", "KO-08"], ["KO-06", "KO-09"], ["AN-06", "AN-15"]],
+  "near_duplicate": ["AN-04", "AN-16"]
+}

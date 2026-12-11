@@ -1,0 +1,15 @@
+# Build context of sai1/Dockerfile (the repo root). Deny everything, then allow only what
+# the Dockerfile copies, so .env, data/ and venvs never end up in the image. A new file
+# the image needs has to be added here.
+*
+
+!sai1/app.py
+!sai1/rag/
+!sai1/prompts/
+!sai1/frontend/dist/
+!sai1/requirements-cpu.txt
+!Hypercare_Pack_B_v2.0/
+
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store

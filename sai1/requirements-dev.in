@@ -1,0 +1,4 @@
+-r requirements.in
+pytest                              # python -m pytest (tests/)
+httpx                               # fastapi's TestClient (tests/)
+ruff                                # ruff check . (lint, config in ruff.toml)

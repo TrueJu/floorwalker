@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The page may reach under a phone's rounded corners and home bar (the
+         question box keeps clear of them), and the on-screen keyboard makes the
+         page shorter instead of covering the question box. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#f6f7f9" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow, nocache" />
+    <title>Floorwalker</title>
+  </head>
+  <!-- Clear of a phone's notch when it is held sideways. -->
+  <body class="pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

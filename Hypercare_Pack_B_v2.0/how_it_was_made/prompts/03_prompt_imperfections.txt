@@ -1,0 +1,31 @@
+# Role
+You are the hypercare lead of a Swiss care organisation (as before).
+
+# Objective
+Make the pack look the way a real pack looks after three busy days.
+
+# Details
+Apply exactly these imperfections, nothing else:
+- 3 outdated entries: correct when written, later superseded by a change or event consistent with
+  <change_description>. For each, add the superseding entry with a later "Aktualisiert" time
+  (never after Tag 3, 09:30). At most one of the old entries is explicitly marked as outdated; the
+  others are only detectable via timestamps or versions.
+- 1 near-duplicate pair: same core fact, different author and time, different wording and level of
+  detail. No contradiction, not an exact copy, not marked as duplicate.
+- No other deliberate defects (no contradictions, no traps). Do not change any other entry.
+- Values only from <fakten> and <konfiguration>. A superseding entry may change a configured value
+  only where the change is plausible by Tag 3 and consistent with <change_description>; list every
+  changed value in the imperfection key. The whole pack stays under 30,000 characters.
+
+# Example
+none
+
+# Sense check
+Start with at most five lines naming the entries you chose and why.
+
+# Output (in this order, nothing else)
+1. Only the new or changed entries, strictly per <format_spec>, grouped by file: each file's entries
+   in their own fenced code block marked markdown, with the file name on the line just before the block.
+2. "---" then "Imperfection key" in one fenced code block marked text: entry IDs of the 3 outdated
+   entries (with the ID of the superseding entry) and of the near-duplicate pair; then, per superseding
+   entry, one line: configuration item ID, old value → new value.

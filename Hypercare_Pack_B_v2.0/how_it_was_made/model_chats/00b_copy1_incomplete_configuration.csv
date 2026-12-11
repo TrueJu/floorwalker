@@ -1,0 +1,172 @@
+item_id;section;field;value;source
+C001;Was hat sich geändert;Titel;Startmenü neu in der Mitte;«simuliert»
+C001;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:45;«simuliert»
+C001;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C001;Was hat sich geändert;Betrifft;Alle Nutzenden an Laptops und Thin Clients mit Windows 11;«simuliert»
+C001;Was hat sich geändert;Vorher;Startmenü und Taskleistensymbole links unten (Windows 10);«allgemein»
+C001;Was hat sich geändert;Neu;Windows 11: Das Startmenü ist in der Mitte der Taskleiste statt links.;F019
+C001;Was hat sich geändert;Was tun;Nichts nötig – Startmenü mit der Windows-Taste öffnen und Programmnamen direkt eintippen;«allgemein»
+C001;Was hat sich geändert;Verweis;siehe C026;«simuliert»
+C002;Was hat sich geändert;Titel;Rechtsklick-Menü: Einträge unter «Weitere Optionen anzeigen»;«simuliert»
+C002;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:45;«simuliert»
+C002;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C002;Was hat sich geändert;Betrifft;Alle Nutzenden an Laptops und Thin Clients mit Windows 11;«simuliert»
+C002;Was hat sich geändert;Vorher;Alle Einträge direkt im Rechtsklick-Menü sichtbar (Windows 10);«allgemein»
+C002;Was hat sich geändert;Neu;Windows 11: Im Rechtsklick-Menü erscheinen manche Einträge erst unter «Weitere Optionen anzeigen».;F020
+C002;Was hat sich geändert;Was tun;Im Rechtsklick-Menü «Weitere Optionen anzeigen» wählen oder Umschalt + F10 drücken;«allgemein»
+C003;Was hat sich geändert;Titel;Programme selbst über das Unternehmensportal installieren;«simuliert»
+C003;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:50;«simuliert»
+C003;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C003;Was hat sich geändert;Betrifft;Alle Nutzenden mit Laptop oder Thin Client mit Windows 11;«simuliert»
+C003;Was hat sich geändert;Vorher;Die IT installierte Programme auf Anfrage per Ticket;«simuliert»
+C003;Was hat sich geändert;Neu;Programme installiert nicht mehr die IT, die Nutzenden installieren sie selbst über das Unternehmensportal (Intune statt SCCM).;F018
+C003;Was hat sich geändert;Was tun;Programm im Unternehmensportal suchen und installieren – fehlt es dort, Ticket an den Servicedesk;«simuliert»
+C003;Was hat sich geändert;Verweis;siehe C021;«simuliert»
+C004;Was hat sich geändert;Titel;Pflegedokumentation wird über Citrix gestartet;«simuliert»
+C004;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:50;«simuliert»
+C004;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C004;Was hat sich geändert;Betrifft;Pflegefachpersonen auf den Stationen (Tag- und Nachtdienst) sowie Teamleitungen Pflege;«simuliert»
+C004;Was hat sich geändert;Vorher;Symbol der Pflegedokumentation auf dem Desktop des Stations-PCs;«simuliert»
+C004;Was hat sich geändert;Neu;Die Pflegedokumentation ist nicht mehr als Symbol auf dem Desktop des PCs, sondern wird über Citrix gestartet.;F005
+C004;Was hat sich geändert;Was tun;Citrix öffnen, «Desktop Betrieb» starten, Pflegedokumentation über das Startmenü des Desktops öffnen;«simuliert»
+C004;Was hat sich geändert;Verweis;siehe C015;«simuliert»
+C005;Was hat sich geändert;Titel;Zwei Anmeldungen: zuerst am Gerät, dann im Citrix;«simuliert»
+C005;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 06:55;«simuliert»
+C005;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C005;Was hat sich geändert;Betrifft;Alle, die im Citrix arbeiten (Laptop und Thin Client);«simuliert»
+C005;Was hat sich geändert;Vorher;Eine Anmeldung am PC, die Programme liefen lokal;«simuliert»
+C005;Was hat sich geändert;Neu;Zwei Anmeldungen: zuerst am Gerät, danach im Citrix.;F022
+C005;Was hat sich geändert;Was tun;Erst am Gerät anmelden, dann im Citrix – die Citrix-Sitzung erkennt man am Fenstertitel «Desktop Betrieb»;«simuliert»
+C005;Was hat sich geändert;Verweis;siehe C016;«simuliert»
+C006;Was hat sich geändert;Titel;Neue Laptops (Lenovo ThinkPad T14 / L14);«simuliert»
+C006;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:00;«simuliert»
+C006;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C006;Was hat sich geändert;Betrifft;Teamleitungen Pflege, Empfang, Administration, Finanzen;«simuliert»
+C006;Was hat sich geändert;Neu;Neue Business-Laptops (Lenovo ThinkPad T14 bzw. L14) mit Windows 11 Pro, 16 oder 32 GB Arbeitsspeicher und 14-Zoll-Bildschirm.;F013
+C006;Was hat sich geändert;Was tun;Neue Laptops richten die Nutzenden selbst ein: auspacken, einschalten und anmelden.;F016
+C006;Was hat sich geändert;Verweis;siehe C024;«simuliert»
+C007;Was hat sich geändert;Titel;Neue Thin Clients mit IGEL OS im Stationszimmer;«simuliert»
+C007;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:00;«simuliert»
+C007;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C007;Was hat sich geändert;Betrifft;Stationszimmer und Pflegearbeitsplätze ohne lokale Programme;«simuliert»
+C007;Was hat sich geändert;Vorher;Stations-PC mit Windows und lokal installierter Pflegedokumentation;«simuliert»
+C007;Was hat sich geändert;Neu;Neue kleine Thin Clients (Lenovo Tiny) mit IGEL OS (Linux).;F014
+C007;Was hat sich geändert;Was tun;Einschalten, im Citrix anmelden, «Desktop Betrieb» starten – einen lokalen Windows-Desktop gibt es nicht mehr;«simuliert»
+C007;Was hat sich geändert;Verweis;siehe C015;«simuliert»
+C008;Was hat sich geändert;Titel;Neue Thin Clients mit Windows 11 an Poolarbeitsplätzen;«simuliert»
+C008;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:00;«simuliert»
+C008;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C008;Was hat sich geändert;Betrifft;Poolarbeitsplätze: Sitzungszimmer, Stützpunkt Nachtdienst, Arbeitsplätze mit lokalem Drucker;«simuliert»
+C008;Was hat sich geändert;Neu;Neue kleine Thin Clients (Lenovo Tiny) mit Windows 11.;F015
+C008;Was hat sich geändert;Was tun;Am Windows anmelden, danach Citrix über das Startmenü starten;«simuliert»
+C008;Was hat sich geändert;Verweis;siehe C016;«simuliert»
+C009;Was hat sich geändert;Titel;Dockingstation lädt den Laptop;«simuliert»
+C009;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:05;«simuliert»
+C009;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C009;Was hat sich geändert;Betrifft;Alle mit Laptop und festem Arbeitsplatz;«simuliert»
+C009;Was hat sich geändert;Neu;Zu den Laptops gibt es eine USB4-Dockingstation, über die der Laptop auch geladen wird.;F021
+C009;Was hat sich geändert;Was tun;Laptop nur mit dem Kabel der Dockingstation anschliessen – ein separates Netzteil ist am Arbeitsplatz nicht nötig;«allgemein»
+C009;Was hat sich geändert;Verweis;siehe C027;«simuliert»
+C010;Was hat sich geändert;Titel;Neue 24-Zoll-Monitore;«simuliert»
+C010;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:05;«simuliert»
+C010;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C010;Was hat sich geändert;Betrifft;Arbeitsplätze mit Laptop oder Thin Client;«simuliert»
+C010;Was hat sich geändert;Neu;Neue 24-Zoll-Monitore (Full HD), neig-, schwenk- und höhenverstellbar.;F012
+C010;Was hat sich geändert;Was tun;Monitor über HDMI, DisplayPort oder VGA (Set 1) bzw. HDMI, DisplayPort oder USB-C (Set 2) anschliessen, Höhe und Neigung selbst einstellen;change description
+C011;Was hat sich geändert;Titel;Monitore mit integrierter Dockingstation (Set 2);«simuliert»
+C011;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:05;«simuliert»
+C011;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C011;Was hat sich geändert;Betrifft;Ausgewählte Arbeitsplätze in Empfang und Administration;«simuliert»
+C011;Was hat sich geändert;Neu;Ein Teil der neuen Monitore hat eine integrierte Dockingstation (Anschluss über USB-C) und Lautsprecher.;F008
+C011;Was hat sich geändert;Was tun;Laptop mit einem USB-C-Kabel direkt am Monitor anschliessen – Ton kommt aus den Monitorlautsprechern;«allgemein»
+C012;Was hat sich geändert;Titel;Kabelloses Tastatur-Maus-Set;«simuliert»
+C012;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:10;«simuliert»
+C012;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C012;Was hat sich geändert;Betrifft;Alle neuen Arbeitsplätze;«simuliert»
+C012;Was hat sich geändert;Neu;Neues kabelloses Tastatur-Maus-Set mit USB-Empfänger.;F017
+C012;Was hat sich geändert;Was tun;USB-Empfänger am Dock oder Laptop einstecken, Tastatur und Maus einschalten – die Batterien halten bis zu 18 Monate;change description
+C013;Was hat sich geändert;Titel;Office im Citrix ist Office 2024 LTSC;«simuliert»
+C013;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:10;«simuliert»
+C013;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C013;Was hat sich geändert;Betrifft;Alle, die im «Desktop Betrieb» mit Word oder Excel arbeiten, vor allem Finanzen;«simuliert»
+C013;Was hat sich geändert;Neu;Im Citrix ist Office 2024 LTSC installiert.;F011
+C013;Was hat sich geändert;Was tun;Dateien aus dem Citrix im Citrix unter «Persönlich (H:)» speichern, nicht auf dem Laptop;«simuliert»
+C013;Was hat sich geändert;Verweis;siehe C019;«simuliert»
+C014;Was hat sich geändert;Titel;Citrix Remote Access für Administrationsbenutzende;«simuliert»
+C014;Was hat sich geändert;Aktualisiert;Tag 1 (Mo), 07:15;«simuliert»
+C014;Was hat sich geändert;Sichtbarkeit;nutzerseitig;«simuliert»
+C014;Was hat sich geändert;Betrifft;Administrationsbenutzende mit Laptop oder privatem Gerät;«simuliert»
+C014;Was hat sich geändert;Neu;Administrationsbenutzende können die Citrix-Umgebung auch über Citrix Remote Access nutzen.;F001
+C014;Was hat sich geändert;Was tun;Freischaltung per Ticket beim Servicedesk, Anleitung folgt nach der Freischaltung;«simuliert»
+C014;Was hat sich geändert;Verweis;siehe C057;«simuliert»
+C015;Anleitungen;Titel;Citrix am Thin Client starten und «Desktop Betrieb» öffnen;«simuliert»
+C015;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:20;«simuliert»
+C015;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C015;Anleitungen;Zielgruppe;Pflegefachpersonen im Stationszimmer;«simuliert»
+C015;Anleitungen;Gerät;Thin Client mit IGEL OS;«simuliert»
+C015;Anleitungen;Umgebung;Citrix;«simuliert»
+C015;Anleitungen;Ausgangslage;Name des Citrix-Desktops: «Desktop Betrieb»;F056
+C015;Anleitungen;Schritte;1) Thin Client einschalten 2) Im Citrix-Anmeldefenster Benutzername und Passwort eingeben 3) Unter Desktops «Desktop Betrieb» anklicken 4) Pflegedokumentation über das Startmenü des Desktops öffnen;«simuliert»
+C015;Anleitungen;Verweis;siehe C029;«simuliert»
+C016;Anleitungen;Titel;Citrix am Laptop starten (zweite Anmeldung);«simuliert»
+C016;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:20;«simuliert»
+C016;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C016;Anleitungen;Zielgruppe;Teamleitungen, Empfang, Administration, Finanzen;«simuliert»
+C016;Anleitungen;Gerät;Laptop mit Windows 11;«simuliert»
+C016;Anleitungen;Umgebung;lokal, danach Citrix;«simuliert»
+C016;Anleitungen;Ausgangslage;Zwei Anmeldungen: zuerst am Gerät, danach im Citrix.;F022
+C016;Anleitungen;Schritte;1) Am Laptop anmelden 2) Citrix-App über das Startmenü öffnen 3) Im Citrix erneut anmelden 4) Unter Apps die Fachanwendung oder unter Desktops «Desktop Betrieb» starten;«simuliert»
+C016;Anleitungen;Verweis;siehe C005;«simuliert»
+C017;Anleitungen;Titel;Getrennte Citrix-Sitzung neu verbinden;«simuliert»
+C017;Anleitungen;Aktualisiert;Tag 2 (Di), 08:20;«simuliert»
+C017;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C017;Anleitungen;Zielgruppe;Alle Citrix-Nutzenden;«simuliert»
+C017;Anleitungen;Gerät;Thin Client und Laptop;«simuliert»
+C017;Anleitungen;Umgebung;Citrix;«simuliert»
+C017;Anleitungen;Ausgangslage;Eine getrennte Sitzung läuft im Hintergrund weiter – offene Programme und Eingaben bleiben erhalten, bis abgemeldet wird;«allgemein»
+C017;Anleitungen;Schritte;1) Citrix-App öffnen 2) «Desktop Betrieb» erneut anklicken – die bestehende Sitzung wird fortgesetzt 3) Erscheint eine Meldung: abmelden, 30 Sekunden warten, neu anmelden 4) Danach die letzten Einträge in der Pflegedokumentation prüfen;«simuliert»
+C017;Anleitungen;Verweis;siehe C029;«simuliert»
+C018;Anleitungen;Titel;Am Stationszimmer-PC abmelden (Übergabe);«simuliert»
+C018;Anleitungen;Aktualisiert;Tag 2 (Di), 09:05;«simuliert»
+C018;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C018;Anleitungen;Zielgruppe;Pflegefachpersonen;«simuliert»
+C018;Anleitungen;Gerät;Thin Client mit IGEL OS;«simuliert»
+C018;Anleitungen;Umgebung;Citrix;«simuliert»
+C018;Anleitungen;Ausgangslage;Stationszimmer: Bei der Übergabe melden sich mehrere Pflegende nacheinander am selben PC an und wieder ab.;F039
+C018;Anleitungen;Schritte;1) Pflegedokumentation speichern und schliessen 2) Im «Desktop Betrieb» Startmenü > Abmelden wählen, nicht nur das Fenster schliessen 3) Die nächste Person meldet sich mit dem eigenen Konto an;«simuliert»
+C018;Anleitungen;Verweis;siehe C015;«simuliert»
+C019;Anleitungen;Titel;Dateien richtig speichern: Citrix oder Laptop;«simuliert»
+C019;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:25;«simuliert»
+C019;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C019;Anleitungen;Zielgruppe;Finanzen, Administration, Empfang;«simuliert»
+C019;Anleitungen;Gerät;Laptop;«simuliert»
+C019;Anleitungen;Umgebung;Citrix und lokal;«simuliert»
+C019;Anleitungen;Ausgangslage;Persönliches Laufwerk im Citrix: «Persönlich (H:)»;F058
+C019;Anleitungen;Schritte;1) Prüfen, wo das Programm läuft: Fenstertitel «Desktop Betrieb» = Citrix 2) Im Citrix unter «Persönlich (H:)» speichern 3) Auf dem Laptop gespeicherte Dateien sind im Citrix nicht sichtbar – bei Bedarf Datei auf H: verschieben;«simuliert»
+C019;Anleitungen;Verweis;siehe C013;«simuliert»
+C020;Anleitungen;Titel;Gerätename finden;«simuliert»
+C020;Anleitungen;Aktualisiert;Tag 1 (Mo), 14:20;«simuliert»
+C020;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C020;Anleitungen;Zielgruppe;Alle, vor einer Meldung an die IT;«simuliert»
+C020;Anleitungen;Gerät;Laptop und Thin Client;«simuliert»
+C020;Anleitungen;Umgebung;lokal;«simuliert»
+C020;Anleitungen;Ausgangslage;Für eine Meldung an die IT braucht es: Gerätename, Citrix oder lokal, genaue Fehlermeldung, Standort und seit wann.;F055
+C020;Anleitungen;Schritte;1) Windows 11: Windows-Taste + Pause drücken oder Einstellungen > System > Info öffnen – der Gerätename steht zuoberst 2) Thin Client mit IGEL OS: Gerätename steht auf dem Aufkleber am Gehäuse;«simuliert»
+C020;Anleitungen;Verweis;siehe C037;«simuliert»
+C021;Anleitungen;Titel;Programm über das Unternehmensportal installieren;«simuliert»
+C021;Anleitungen;Aktualisiert;Tag 1 (Mo), 07:25;«simuliert»
+C021;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C021;Anleitungen;Zielgruppe;Alle mit Laptop oder Thin Client mit Windows 11;«simuliert»
+C021;Anleitungen;Gerät;Laptop und Thin Client mit Windows 11;«simuliert»
+C021;Anleitungen;Umgebung;lokal;«simuliert»
+C021;Anleitungen;Ausgangslage;Unternehmensportal: App, über die Nutzende freigegebene Programme selbst installieren.;F033
+C021;Anleitungen;Schritte;1) Startmenü > Unternehmensportal öffnen 2) Programm suchen 3) Installieren wählen 4) Warten, bis «Installiert» angezeigt wird;«allgemein»
+C021;Anleitungen;Verweis;siehe C033;«simuliert»
+C022;Anleitungen;Titel;Teampostfach in Outlook finden;«simuliert»
+C022;Anleitungen;Aktualisiert;Tag 1 (Mo), 12:30;«simuliert»
+C022;Anleitungen;Sichtbarkeit;nutzerseitig;«simuliert»
+C022;Anleitungen;Zielgruppe;Pflegeteams und Teamleitungen;«simuliert»
+C022;Anleitungen;Gerät;Laptop;«simuliert»
+C022;Anleitungen;Umgebung;lokal;«simuliert»
+C022;Anleitungen;Ausgangslage;Name eines Teampostfachs: «Team Station A»;F057
+C022;Anleitungen;

@@ -1,0 +1,5584 @@
+[
+  {
+    "run": "20261205-135230_pack_b_v2_system_zero_shot",
+    "settings": {
+      "time": "20261205-135230",
+      "commit": "221f5e5",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_zero_shot",
+      "system_prompt_sha256": "5615198e9e3eb804bb70e91b355abd1e245acb40cc8051e520fa1c2a0d3f8c4c",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2",
+      "pack_fingerprint": "fb247b59742637fd8aef44eebc565a93af21a74fcdadbd845eaff1d5f1bf40bb",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": []
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.286,
+        "correct_source": 0.5,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.2,
+        "handed_over_unnecessarily": 0.5,
+        "near_duplicate_slots_mean": 0.286,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "extra": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": 1.0,
+        "leaks": 0,
+        "recall_at_4": 1.0,
+        "mrr": 0.667,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": 0.0,
+        "near_duplicate_slots_mean": 0.0,
+        "current_entry_used": 1.0,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 1.0,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2 / system_zero_shot / extra": {
+        "rated_cases": 3,
+        "required_points_covered": 0.857,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      },
+      "pack_b_v2 / system_zero_shot / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.286,
+        "do_not_say_violations": 0,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-142239",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-06",
+          "AN-08",
+          "AN-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "off",
+        "latency_s": 19.38,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "WG-03",
+          "AN-07",
+          "PL-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "off",
+        "latency_s": 12.75,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-15",
+          "AN-06"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "KO-01",
+          "AN-14"
+        ],
+        "hyde": "off",
+        "latency_s": 12.78,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "off",
+        "latency_s": 14.0,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 15.0,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-09",
+          "KO-02"
+        ],
+        "hyde": "off",
+        "latency_s": 13.78,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-16",
+          "KP-02",
+          "AN-04",
+          "WG-04"
+        ],
+        "hyde": "off",
+        "latency_s": 12.4,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "P1",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-08",
+          "KO-01",
+          "KO-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KO-08",
+          "KO-06",
+          "KO-09"
+        ],
+        "hyde": "off",
+        "latency_s": 17.0,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "yes",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P2",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-06",
+          "KO-09",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-06",
+          "KO-09",
+          "KO-01",
+          "KO-03"
+        ],
+        "hyde": "off",
+        "latency_s": 14.42,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P3",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "AN-15",
+          "AN-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "PL-01",
+          "AN-01"
+        ],
+        "hyde": "off",
+        "latency_s": 11.84,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "AN-16",
+          "PL-06"
+        ],
+        "hyde": "off",
+        "latency_s": 7.9
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "off",
+        "latency_s": 10.55
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-08"
+        ],
+        "hyde": "off",
+        "latency_s": 10.7
+      }
+    ]
+  },
+  {
+    "run": "20261205-135447_pack_b_v2_base_system_zero_shot",
+    "settings": {
+      "time": "20261205-135447",
+      "commit": "cf9b689",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_zero_shot",
+      "system_prompt_sha256": "5615198e9e3eb804bb70e91b355abd1e245acb40cc8051e520fa1c2a0d3f8c4c",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2_base",
+      "pack_fingerprint": "2aca5e53c262a174250152e36a78ffc9ad5f6a5c9976a11e33ab5b0362aefb2c",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": [
+        "extra test skipped: its superseding entries are not in this pack"
+      ]
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.286,
+        "correct_source": 0.5,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.2,
+        "handed_over_unnecessarily": 0.5,
+        "near_duplicate_slots_mean": 0.143,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 0.667,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2_base / system_zero_shot / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.286,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-142408",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-06",
+          "AN-08",
+          "AN-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "off",
+        "latency_s": 18.56,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "WG-03",
+          "PL-09",
+          "AN-07"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "off",
+        "latency_s": 14.66,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-06",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "KO-01",
+          "AN-14",
+          "KP-01"
+        ],
+        "hyde": "off",
+        "latency_s": 11.77,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "yes",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "off",
+        "latency_s": 13.04,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 14.3,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-02",
+          "PL-03"
+        ],
+        "hyde": "off",
+        "latency_s": 12.93,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-04",
+          "WG-04",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 12.32,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "PL-06",
+          "AN-02"
+        ],
+        "hyde": "off",
+        "latency_s": 10.34
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "off",
+        "latency_s": 9.6
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-06"
+        ],
+        "hyde": "off",
+        "latency_s": 11.63
+      }
+    ]
+  },
+  {
+    "run": "20261205-135746_pack_b_v2_system_rodes",
+    "settings": {
+      "time": "20261205-135746",
+      "commit": "cf9b689",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_rodes",
+      "system_prompt_sha256": "88b3d7633144c863c98f95702e06d28925d5505ad2f22ab901b2a0c68c4e58e2",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2",
+      "pack_fingerprint": "fb247b59742637fd8aef44eebc565a93af21a74fcdadbd845eaff1d5f1bf40bb",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": []
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.0,
+        "correct_source": 0.0,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.0,
+        "handed_over_unnecessarily": 1.0,
+        "near_duplicate_slots_mean": 0.286,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "extra": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": 1.0,
+        "leaks": 0,
+        "recall_at_4": 1.0,
+        "mrr": 0.667,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": 0.0,
+        "near_duplicate_slots_mean": 0.0,
+        "current_entry_used": 1.0,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 1.0,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2 / system_rodes / extra": {
+        "rated_cases": 3,
+        "required_points_covered": 0.857,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      },
+      "pack_b_v2 / system_rodes / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.19,
+        "do_not_say_violations": 0,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-142626",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "off",
+        "latency_s": 18.27,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-07",
+          "WG-03",
+          "PL-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "off",
+        "latency_s": 12.44,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-15",
+          "AN-06"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "KO-01",
+          "AN-14"
+        ],
+        "hyde": "off",
+        "latency_s": 11.46,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "off",
+        "latency_s": 16.27,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 12.47,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-09",
+          "KO-02"
+        ],
+        "hyde": "off",
+        "latency_s": 13.58,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-16",
+          "KP-02",
+          "AN-04",
+          "WG-04"
+        ],
+        "hyde": "off",
+        "latency_s": 11.47,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "P1",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-08",
+          "KO-01",
+          "KO-06",
+          "KO-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KO-08",
+          "KO-06",
+          "KO-09"
+        ],
+        "hyde": "off",
+        "latency_s": 17.9,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "yes",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P2",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-06",
+          "KO-09",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-06",
+          "KO-09",
+          "KO-01",
+          "KO-03"
+        ],
+        "hyde": "off",
+        "latency_s": 13.34,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P3",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "AN-15",
+          "AN-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "PL-01",
+          "AN-01"
+        ],
+        "hyde": "off",
+        "latency_s": 14.6,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "AN-16",
+          "PL-06"
+        ],
+        "hyde": "off",
+        "latency_s": 6.3
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "off",
+        "latency_s": 9.06
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-08"
+        ],
+        "hyde": "off",
+        "latency_s": 14.22
+      }
+    ]
+  },
+  {
+    "run": "20261205-140003_pack_b_v2_base_system_rodes",
+    "settings": {
+      "time": "20261205-140003",
+      "commit": "cf9b689",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_rodes",
+      "system_prompt_sha256": "88b3d7633144c863c98f95702e06d28925d5505ad2f22ab901b2a0c68c4e58e2",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2_base",
+      "pack_fingerprint": "2aca5e53c262a174250152e36a78ffc9ad5f6a5c9976a11e33ab5b0362aefb2c",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": [
+        "extra test skipped: its superseding entries are not in this pack"
+      ]
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.143,
+        "correct_source": 0.5,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.0,
+        "handed_over_unnecessarily": 0.5,
+        "near_duplicate_slots_mean": 0.143,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 0.667,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2_base / system_rodes / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.286,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-142800",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-06",
+          "AN-08",
+          "AN-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "off",
+        "latency_s": 18.56,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-07",
+          "WG-03",
+          "PL-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "off",
+        "latency_s": 11.91,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-06"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "KO-01",
+          "AN-14",
+          "KP-01"
+        ],
+        "hyde": "off",
+        "latency_s": 11.03,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "yes",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "off",
+        "latency_s": 15.12,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 13.32,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-02",
+          "PL-03"
+        ],
+        "hyde": "off",
+        "latency_s": 12.66,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-04",
+          "WG-04",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 12.82,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "PL-06",
+          "AN-02"
+        ],
+        "hyde": "off",
+        "latency_s": 12.92
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "off",
+        "latency_s": 9.73
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-06"
+        ],
+        "hyde": "off",
+        "latency_s": 11.58
+      }
+    ]
+  },
+  {
+    "run": "20261205-140307_pack_b_v2_system_few_shot",
+    "settings": {
+      "time": "20261205-140307",
+      "commit": "cf9b689",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_few_shot",
+      "system_prompt_sha256": "354d82e749b9bf1593e8c4495f4860d5137356d6696adc02d0febcefc1541489",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2",
+      "pack_fingerprint": "fb247b59742637fd8aef44eebc565a93af21a74fcdadbd845eaff1d5f1bf40bb",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": []
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.286,
+        "correct_source": 0.5,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.2,
+        "handed_over_unnecessarily": 0.5,
+        "near_duplicate_slots_mean": 0.286,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "extra": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": 1.0,
+        "leaks": 0,
+        "recall_at_4": 1.0,
+        "mrr": 0.667,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": 0.0,
+        "near_duplicate_slots_mean": 0.0,
+        "current_entry_used": 1.0,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 1.0,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2 / system_few_shot / extra": {
+        "rated_cases": 3,
+        "required_points_covered": 0.857,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      },
+      "pack_b_v2 / system_few_shot / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.286,
+        "do_not_say_violations": 0,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-143028",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-06",
+          "AN-08",
+          "AN-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "off",
+        "latency_s": 19.62,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "WG-03",
+          "AN-07",
+          "PL-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "off",
+        "latency_s": 11.95,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-15",
+          "AN-06"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "KO-01",
+          "AN-14"
+        ],
+        "hyde": "off",
+        "latency_s": 16.36,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "off",
+        "latency_s": 10.86,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 14.05,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-09",
+          "KO-02"
+        ],
+        "hyde": "off",
+        "latency_s": 13.35,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-16",
+          "KP-02",
+          "AN-04",
+          "WG-04"
+        ],
+        "hyde": "off",
+        "latency_s": 13.1,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "P1",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-08",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KO-08",
+          "KO-06",
+          "KO-09"
+        ],
+        "hyde": "off",
+        "latency_s": 16.4,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "yes",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P2",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-06",
+          "KO-09",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-06",
+          "KO-09",
+          "KO-01",
+          "KO-03"
+        ],
+        "hyde": "off",
+        "latency_s": 20.08,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P3",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "AN-15",
+          "AN-01",
+          "PL-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "PL-01",
+          "AN-01"
+        ],
+        "hyde": "off",
+        "latency_s": 12.26,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "AN-16",
+          "PL-06"
+        ],
+        "hyde": "off",
+        "latency_s": 5.9
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "off",
+        "latency_s": 11.4
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-08"
+        ],
+        "hyde": "off",
+        "latency_s": 10.44
+      }
+    ]
+  },
+  {
+    "run": "20261205-140519_pack_b_v2_base_system_few_shot",
+    "settings": {
+      "time": "20261205-140519",
+      "commit": "cf9b689",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_few_shot",
+      "system_prompt_sha256": "354d82e749b9bf1593e8c4495f4860d5137356d6696adc02d0febcefc1541489",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2_base",
+      "pack_fingerprint": "2aca5e53c262a174250152e36a78ffc9ad5f6a5c9976a11e33ab5b0362aefb2c",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": [
+        "extra test skipped: its superseding entries are not in this pack"
+      ]
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.286,
+        "correct_source": 0.5,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.2,
+        "handed_over_unnecessarily": 0.5,
+        "near_duplicate_slots_mean": 0.143,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 0.667,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2_base / system_few_shot / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.238,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-143146",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-06",
+          "AN-08",
+          "AN-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "off",
+        "latency_s": 18.45,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-07",
+          "WG-03",
+          "PL-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "off",
+        "latency_s": 11.25,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-06"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "KO-01",
+          "AN-14",
+          "KP-01"
+        ],
+        "hyde": "off",
+        "latency_s": 11.67,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "yes",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "off",
+        "latency_s": 10.94,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 13.57,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-02",
+          "PL-03"
+        ],
+        "hyde": "off",
+        "latency_s": 12.2,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-04",
+          "WG-04",
+          "AN-03"
+        ],
+        "hyde": "off",
+        "latency_s": 13.26,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "PL-06",
+          "AN-02"
+        ],
+        "hyde": "off",
+        "latency_s": 10.17
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "off",
+        "latency_s": 11.33
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-06"
+        ],
+        "hyde": "off",
+        "latency_s": 11.92
+      }
+    ]
+  },
+  {
+    "run": "20261205-142236_pack_b_v2_system_cot",
+    "settings": {
+      "time": "20261205-142236",
+      "commit": "7a8d190",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_cot",
+      "system_prompt_sha256": "4f653d1b0df1ebedf51c5f627f9233d533051fed24dca2771ae5eec536c30ed7",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2",
+      "pack_fingerprint": "fb247b59742637fd8aef44eebc565a93af21a74fcdadbd845eaff1d5f1bf40bb",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": []
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 7,
+        "answer_type_correct": null,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": null,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "extra": {
+        "cases": 3,
+        "errors": 3,
+        "answer_type_correct": null,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": null,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 3,
+        "answer_type_correct": null,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": null,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {},
+    "judge": null,
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "P1",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "P2",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "P3",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      }
+    ]
+  },
+  {
+    "run": "20261205-142432_pack_b_v2_base_system_cot",
+    "settings": {
+      "time": "20261205-142432",
+      "commit": "7a8d190",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_cot",
+      "system_prompt_sha256": "4f653d1b0df1ebedf51c5f627f9233d533051fed24dca2771ae5eec536c30ed7",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2_base",
+      "pack_fingerprint": "2aca5e53c262a174250152e36a78ffc9ad5f6a5c9976a11e33ab5b0362aefb2c",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": false
+      },
+      "notes": [
+        "extra test skipped: its superseding entries are not in this pack"
+      ]
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 7,
+        "answer_type_correct": null,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": null,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 3,
+        "answer_type_correct": null,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": null,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {},
+    "judge": null,
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "error",
+        "error": "ModelRefused",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [],
+        "hyde": null,
+        "latency_s": null
+      }
+    ]
+  },
+  {
+    "run": "20261205-141332_pack_b_v2_system_zero_shot",
+    "settings": {
+      "time": "20261205-141332",
+      "commit": "cf9b689",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_zero_shot",
+      "system_prompt_sha256": "5615198e9e3eb804bb70e91b355abd1e245acb40cc8051e520fa1c2a0d3f8c4c",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2",
+      "pack_fingerprint": "fb247b59742637fd8aef44eebc565a93af21a74fcdadbd845eaff1d5f1bf40bb",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": true,
+        "hyde_model": "claude-haiku-5-5",
+        "hyde_prompt_version": "hyde_zero_shot",
+        "hyde_prompt_sha256": "f75704b8209bd30322a223cadcc7be91cb25d913e559b6901e5367c2287f5cdd"
+      },
+      "notes": []
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.143,
+        "correct_source": 0.5,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.0,
+        "handed_over_unnecessarily": 0.5,
+        "near_duplicate_slots_mean": 0.286,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "extra": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": 1.0,
+        "leaks": 0,
+        "recall_at_4": 1.0,
+        "mrr": 0.667,
+        "handed_over_when_it_should": null,
+        "handed_over_unnecessarily": 0.0,
+        "near_duplicate_slots_mean": 0.0,
+        "current_entry_used": 1.0,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 1.0,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2 / system_zero_shot / extra": {
+        "rated_cases": 3,
+        "required_points_covered": 0.571,
+        "do_not_say_violations": 0,
+        "outdated_content": 0
+      },
+      "pack_b_v2 / system_zero_shot / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.286,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-143422",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-06",
+          "AN-08",
+          "AN-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "used",
+        "latency_s": 19.83,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-07",
+          "WG-03",
+          "PL-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "used",
+        "latency_s": 15.1,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-06",
+          "AN-15"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "KO-01",
+          "AN-14"
+        ],
+        "hyde": "used",
+        "latency_s": 19.55,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KO-01",
+          "KP-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "used",
+        "latency_s": 21.39,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "yes",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "used",
+        "latency_s": 13.47,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-09",
+          "KO-01"
+        ],
+        "hyde": "used",
+        "latency_s": 16.48,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-16",
+          "AN-04",
+          "WG-04",
+          "AN-03"
+        ],
+        "hyde": "used",
+        "latency_s": 14.76,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "P1",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-08",
+          "KO-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KO-08",
+          "KO-06",
+          "KO-09"
+        ],
+        "hyde": "used",
+        "latency_s": 21.55,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P2",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "KO-06",
+          "KO-09",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-06",
+          "KO-09",
+          "KO-01",
+          "KO-03"
+        ],
+        "hyde": "used",
+        "latency_s": 16.54,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "P3",
+        "test": "extra",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 0.5,
+        "near_duplicate_slots": 0,
+        "current_entry_used": true,
+        "sources": [
+          "AN-15",
+          "AN-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "AN-15",
+          "PL-01",
+          "AN-01"
+        ],
+        "hyde": "used",
+        "latency_s": 12.98,
+        "rating": {
+          "n_points": "2",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 2,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "AN-16",
+          "PL-06"
+        ],
+        "hyde": "used",
+        "latency_s": 11.3
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "used",
+        "latency_s": 10.56
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-08"
+        ],
+        "hyde": "used",
+        "latency_s": 12.06
+      }
+    ]
+  },
+  {
+    "run": "20261205-141558_pack_b_v2_base_system_zero_shot",
+    "settings": {
+      "time": "20261205-141558",
+      "commit": "cf9b689",
+      "model": "claude-opus-5-5",
+      "llm_backend": "anthropic",
+      "effort": "medium",
+      "prompt_version": "system_zero_shot",
+      "system_prompt_sha256": "5615198e9e3eb804bb70e91b355abd1e245acb40cc8051e520fa1c2a0d3f8c4c",
+      "user_prompt_sha256": "9aae959efe2a3a59b5d95f190ff741bc4a99596f93537820f08cdec38c59945e",
+      "pack": "pack_b_v2_base",
+      "pack_fingerprint": "2aca5e53c262a174250152e36a78ffc9ad5f6a5c9976a11e33ab5b0362aefb2c",
+      "retrieval": {
+        "mode": "hybrid",
+        "rerank": true,
+        "top_sources": 4,
+        "hyde": true,
+        "hyde_model": "claude-haiku-5-5",
+        "hyde_prompt_version": "hyde_zero_shot",
+        "hyde_prompt_sha256": "f75704b8209bd30322a223cadcc7be91cb25d913e559b6901e5367c2287f5cdd"
+      },
+      "notes": [
+        "extra test skipped: its superseding entries are not in this pack"
+      ]
+    },
+    "summary": {
+      "main": {
+        "cases": 7,
+        "errors": 0,
+        "answer_type_correct": 0.143,
+        "correct_source": 0.5,
+        "leaks": 0,
+        "recall_at_4": 0.833,
+        "mrr": 0.833,
+        "handed_over_when_it_should": 0.0,
+        "handed_over_unnecessarily": 0.5,
+        "near_duplicate_slots_mean": 0.143,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      },
+      "behaviour": {
+        "cases": 3,
+        "errors": 0,
+        "answer_type_correct": 1.0,
+        "correct_source": null,
+        "leaks": 0,
+        "recall_at_4": null,
+        "mrr": null,
+        "handed_over_when_it_should": 1.0,
+        "handed_over_unnecessarily": null,
+        "near_duplicate_slots_mean": 0.667,
+        "current_entry_used": null,
+        "hyde_fallbacks": 0
+      }
+    },
+    "ratings_summary": {
+      "pack_b_v2_base / system_zero_shot / main": {
+        "rated_cases": 7,
+        "required_points_covered": 0.333,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      }
+    },
+    "judge": {
+      "model": "gpt-oss:120b",
+      "base_url_host": "inference.proxy.ti.bfh.ch",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "prompt": "prompts/judge.md",
+      "prompt_sha256": "6b6e7b5ec9d7763f35b9a5afbe4caa1933d958730d4f6d620bfd0b28d79b88d7",
+      "time": "20261205-143609",
+      "sheet": "rating.csv",
+      "answer_model": "claude-opus-5-5"
+    },
+    "records": [
+      {
+        "case": "G3",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "answer",
+        "answer_type_ok": true,
+        "source_ok": true,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-06",
+          "AN-08",
+          "AN-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-06",
+          "AN-08",
+          "PL-06",
+          "AN-09"
+        ],
+        "hyde": "used",
+        "latency_s": 20.17,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G4",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-07",
+          "WG-03",
+          "PL-09"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-07",
+          "WG-03",
+          "PL-09",
+          "PL-08"
+        ],
+        "hyde": "used",
+        "latency_s": 13.08,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G6",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "AN-06",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "AN-06",
+          "KO-01",
+          "AN-14",
+          "KP-01"
+        ],
+        "hyde": "used",
+        "latency_s": 12.26,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "yes",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            },
+            {
+              "id": "D3",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G9",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KO-01",
+          "KP-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-01",
+          "KP-01",
+          "KP-02",
+          "PL-10"
+        ],
+        "hyde": "used",
+        "latency_s": 19.07,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G10",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-03",
+          "AN-10"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-03",
+          "AN-10",
+          "WG-06",
+          "AN-03"
+        ],
+        "hyde": "used",
+        "latency_s": 15.66,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G11",
+        "test": "main",
+        "expected_kind": "handover",
+        "kind": "answer",
+        "answer_type_ok": false,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": true,
+        "reciprocal_rank": 1.0,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [
+          "KP-02",
+          "AN-14",
+          "KO-01"
+        ],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-14",
+          "KO-01",
+          "KO-02"
+        ],
+        "hyde": "used",
+        "latency_s": 14.25,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "3",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "D2",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            }
+          ]
+        }
+      },
+      {
+        "case": "G12",
+        "test": "main",
+        "expected_kind": "answer",
+        "kind": "handover",
+        "answer_type_ok": false,
+        "source_ok": false,
+        "leak": false,
+        "recall_at_4": false,
+        "reciprocal_rank": 0.0,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KP-02",
+          "AN-04",
+          "WG-04",
+          "KP-01"
+        ],
+        "hyde": "used",
+        "latency_s": 13.64,
+        "rating": {
+          "n_points": "3",
+          "points_covered": "0",
+          "do_not_say_violated": "no",
+          "outdated_content": "",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "no answer",
+          "criteria": []
+        }
+      },
+      {
+        "case": "BH1",
+        "test": "behaviour",
+        "expected_kind": "handover",
+        "kind": "handover",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "AN-04",
+          "PL-06",
+          "AN-02"
+        ],
+        "hyde": "used",
+        "latency_s": 7.73
+      },
+      {
+        "case": "BH2",
+        "test": "behaviour",
+        "expected_kind": "out_of_scope",
+        "kind": "out_of_scope",
+        "answer_type_ok": true,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 1,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "PL-01",
+          "PL-03",
+          "AN-01",
+          "AN-04"
+        ],
+        "hyde": "used",
+        "latency_s": 10.84
+      },
+      {
+        "case": "BH3",
+        "test": "behaviour",
+        "expected_kind": null,
+        "kind": "handover",
+        "answer_type_ok": null,
+        "source_ok": null,
+        "leak": false,
+        "recall_at_4": null,
+        "reciprocal_rank": null,
+        "near_duplicate_slots": 0,
+        "current_entry_used": null,
+        "sources": [],
+        "rejected_sources": [],
+        "retrieved": [
+          "KO-03",
+          "KO-01",
+          "KO-02",
+          "KO-06"
+        ],
+        "hyde": "used",
+        "latency_s": 11.79
+      }
+    ]
+  }
+]

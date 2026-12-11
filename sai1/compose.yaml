@@ -1,0 +1,39 @@
+# One container behind the host's HTTPS proxy. Run from sai1/:
+#   docker compose build
+#   docker compose run --rm app python -m rag.build_index    # once
+#   docker compose up -d
+name: floorwalker
+
+services:
+  app:
+    build:
+      context: ..                    # the repository root: sai1/ and the pack
+      dockerfile: sai1/Dockerfile
+    # Settings and secrets (ANTHROPIC_API_KEY, RAG_TEAM_PASSWORD) come from sai1/.env
+    # at run time, never from the image.
+    env_file: .env
+    ports:
+      - "127.0.0.1:7860:7860"        # reachable from the proxy on the host only
+    volumes:
+      - data:/app/sai1/data          # index, handed-over issues, logs
+      - models:/models               # both models (bge-m3, reranker)
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      # the slim image has no curl
+      test: >-
+        python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:7860/', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    logging:                         # stdout and stderr: docker compose logs app
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  data:
+  models:

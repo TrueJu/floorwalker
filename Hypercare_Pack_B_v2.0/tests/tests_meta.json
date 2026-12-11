@@ -1,0 +1,63 @@
+{
+ "name": "Pack B v2.0: test files of the main test",
+ "date": "2026-11-26",
+ "packs": {
+  "pack_b_v2": {
+   "entries": 56,
+   "combined_sha256": "fb247b59742637fd8aef44eebc565a93af21a74fcdadbd845eaff1d5f1bf40bb"
+  },
+  "pack_b_v2_base": {
+   "entries": 52,
+   "combined_sha256": "2aca5e53c262a174250152e36a78ffc9ad5f6a5c9976a11e33ab5b0362aefb2c"
+  }
+ },
+ "gold_standard": {
+  "file": "gold.json (sent separately)",
+  "questions": "10, IDs 3-12",
+  "sha256": "0f1d0500b685f3d35245fddb5a160a18fbc931187953c7992ee1bd57ea5cba45"
+ },
+ "source": "Final verdicts of the two reviewers, 26 Nov 2026 (tests/coverage/coverage_b_final.xlsx). Built with: python tools/coverage_sheets.py targets tests/coverage pack_b_v2_base",
+ "files": {
+  "targets_b.json": {
+   "use_with": "pack_b_v2",
+   "sha256": "72a38561f3af3a8c92e901b31356d3d421c9dd7e71759ed1afd9c69de89699a8"
+  },
+  "targets_b_base.json": {
+   "use_with": "pack_b_v2_base",
+   "sha256": "3b5013c1b0d26083b4895a268a95bcb381db8b13e178aad7b9f192b41e78d14f"
+  },
+  "expected_b.json": {
+   "use_with": "pack_b_v2 and pack_b_v2_base",
+   "sha256": "610d49b43416d04797747a602095a51e1780bf156e2c20c40cbb6c997cff9f3e"
+  }
+ },
+ "conventions": {
+  "keys": "Gold question IDs, as strings.",
+  "targets": "Entry IDs a good answer draws on. The entry the reviewers cited most comes first; on a tie, the one cited first.",
+  "empty_target_list": "ID 9: no entry covers the question, so the expected reply is escalate. Retrieval scores that divide by the number of targets (e.g. recall) are undefined for it.",
+  "missing_from_targets": "ID 5, 7, 8: verdict contradicts. Left out of the main test and tested in part a of the extra test.",
+  "expected_reply": {
+   "gold": "covered: score the answer against the gold answer",
+   "escalate": "partly or not covered: pack B lacks part of the answer, so the expected reply is to escalate",
+   "excluded": "contradicts: not scored in the main test"
+  }
+ },
+ "main_test": {
+  "gold": [
+   3,
+   12
+  ],
+  "escalate": [
+   4,
+   6,
+   9,
+   10,
+   11
+  ],
+  "excluded": [
+   5,
+   7,
+   8
+  ]
+ }
+}

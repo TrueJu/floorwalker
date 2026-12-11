@@ -1,0 +1,5 @@
+Thank you. Answers to your assumptions and missing facts:
+- Everything stated in <fakten>, <change_description> or <format_spec> applies exactly as written. Nothing else exists.
+- For every value that <fakten> does not contain: invent it and mark it «simuliert».
+- Your other assumptions: proceed as you assumed, as long as they do not contradict <fakten>, <change_description> or <format_spec>.
+Now give the output as specified under "# Output".

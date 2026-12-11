@@ -1,0 +1,23 @@
+# Secrets
+.env
+*.env.local
+
+# Runtime data written by the app and the evaluation
+data/chroma_db/
+data/eval/
+data/feedback/
+data/handover/
+data/logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

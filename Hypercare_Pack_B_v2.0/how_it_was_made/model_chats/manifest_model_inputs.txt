@@ -1,0 +1,13 @@
+# Manifest of the model inputs, pack B v2.0 (sha256)
+
+input  change_description       13522 chars  4fc9ee0c6260b5f9d19012666ce8fdd4ad5c84df517210471784f2f24d6f2408
+input  interviews               38410 chars  f9e7a525dc003f66a7b2b0ae604fb7cb9368d564a27085d37a066faf277d2db5
+input  fakten                    7423 chars  91c8d8e4e46ad6a00a9e917bad771720bea3fb1c4bcf7d1f8188a70990d0e9e7
+input  format_spec                925 chars  dd7cef342a75e45c29bcaf13e0ee0217624f372a608f7ee575d8c95e1d4f9529
+facts: 67 rows
+output 00_prompt_configuration.txt      64836 chars  a6e4860d8029b20c2cc8b024b5333b2260c26eaa256e428b853525b521f70512
+output 01b_sense_check_reply.txt          447 chars  85a0cc7587289952d4c03ba7f2b0899246d84c34f13c468ef2112b7d1a74e978
+output 01_prompt_plan.txt                3536 chars  1576e488d212eb2aed3af1288a5b54f482286415ec858de884c7f83bec711989
+output 02_prompt_pack.txt                2596 chars  6c7be0886101c622f893c62d0580243933fc4cd1414894e9fb2fcb3990deefd3
+output 03_prompt_imperfections.txt       1726 chars  f63a641b853e3391ec1d3aa391ccff0e1bc3de5cf6ab2fb65d446c5921ea0c0d
+output 04_prompt_review.txt               699 chars  0ca050963784783175ade3d0976b90a3681dad08d36862a68ee58dddae7ddd22
