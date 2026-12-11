@@ -42,7 +42,9 @@ export const EXAMPLES = [
   'Welche Handynummer hat der IT-Pikettdienst?',
 ]
 export const EXAMPLES_LABEL = 'Try an example (in German, like the pack)'
-export const MORE_EXAMPLES_LABEL = 'More examples'
+
+export const NEW_CHAT = 'New chat'
+export const CHATS_LABEL = 'Your chats (kept in this tab until you close it)'
 
 export const WAITING_TEXT =
   'Searching the Hypercare Pack and writing the answer …'
