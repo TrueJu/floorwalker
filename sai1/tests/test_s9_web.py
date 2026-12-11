@@ -40,10 +40,12 @@ def test_state(client, monkeypatch):
     import app
 
     monkeypatch.setattr(app, "TEAM_PASSWORD", "")
-    assert client.get("/api/state").json() == {"ready": False, "team": "off"}   # no API key
+    state = client.get("/api/state").json()
+    assert state == {"ready": False, "team": "off", "access": "off"}   # no API key
     monkeypatch.setattr(app, "TEAM_PASSWORD", "s3cret")
     monkeypatch.setattr(app, "get_llm", lambda: None)
-    assert client.get("/api/state").json() == {"ready": True, "team": "locked"}
+    state = client.get("/api/state").json()
+    assert state == {"ready": True, "team": "locked", "access": "off"}
 
 
 def test_answer_sources_carry_entry_text(client, fake_llm, fake_retrieval):

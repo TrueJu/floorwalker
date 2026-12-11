@@ -7,8 +7,10 @@ guessing. It is the MVP of a group project in the module SAI1 "AI Applications
 in Industry" (BFH, autumn semester 2026), by Angela Seckler, Silvio Spahr,
 Micha Streit and Julien Widmer.
 
-Start with [`sai1/README.md`](sai1/README.md): quick start, settings,
-architecture, evaluation, Docker and known issues.
+The deployed MVP is at **https://floorwalker.widmerwebsites.ch** (the project
+team gives out the password). Start with [`sai1/README.md`](sai1/README.md):
+quick start, settings, architecture, evaluation, deployment, Docker and known
+issues.
 
 | Folder | Content |
 |---|---|

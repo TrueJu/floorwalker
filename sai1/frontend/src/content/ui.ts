@@ -7,6 +7,13 @@ import type { Language } from '../lib/language'
  */
 export const TITLE = 'Floorwalker'
 
+// The sign-in card, when the server asks for a password (RAG_ACCESS_PASSWORD).
+export const SIGN_IN_TEXT =
+  'The GenAI Hypercare Assistant of a student project (BFH, SAI1). The ' +
+  'project team gives out the password.'
+export const SIGNED_OUT_SHORT =
+  'You are signed out. Reload the page and sign in again.'
+
 // The first screen says what the page is in two sentences, so the question
 // box and the examples are in view on a phone. The first-use instructions
 // follow one tap away, under HELP_TITLE.
@@ -95,6 +102,12 @@ export const BUSY_TEXT: Note = {
   de:
     'Floorwalker beantwortet gerade so viele Fragen, wie es im Moment ' +
     'darf. Bitte versuchen Sie es in einer Minute noch einmal.',
+}
+export const SIGNED_OUT_TEXT: Note = {
+  en: 'You are signed out. Reload the page and enter the password again.',
+  de:
+    'Sie sind abgemeldet. Laden Sie die Seite neu und geben Sie das ' +
+    'Passwort noch einmal ein.',
 }
 /** By what is missing, as app.py names it. */
 export const NOT_SET_UP = {

@@ -5,7 +5,7 @@ import {
   useState,
   type FormEvent,
 } from 'react'
-import { FIELDS } from '../content/ui'
+import { FIELDS, SIGNED_OUT_SHORT } from '../content/ui'
 import { send } from './api'
 
 export type TeamState = 'off' | 'locked'
@@ -22,7 +22,10 @@ type Issue = {
   since: string
   status: string
 }
-type Listing = { ok: true; issues: Issue[] } | { ok: false }
+// `signed_out`: the page's sign-in has run out, not a wrong team password.
+type Listing =
+  | { ok: true; issues: Issue[] }
+  | { ok: false; kind?: 'signed_out' }
 
 // The hand-over fields under the question, in the order of pack entry KO-01.
 const DETAILS = [
@@ -68,9 +71,11 @@ function PasswordForm({ onOpen }: { onOpen: (password: string) => void }) {
     event.preventDefault()
     setBusy(true)
     setError(null)
-    const { status } = await listIssues(password)
+    const { status, data } = await listIssues(password)
     setBusy(false)
     if (status === 200) onOpen(password)
+    else if (data?.ok === false && data.kind === 'signed_out')
+      setError(SIGNED_OUT_SHORT)
     else
       setError(
         status === 401 ? 'Wrong password.' : 'Signing in failed. Please try again.',
@@ -126,6 +131,8 @@ function Issues({
       if (data?.ok) {
         setIssues(data.issues)
         setNote(`${data.issues.length} issue(s), newest first.`)
+      } else if (data?.ok === false && data.kind === 'signed_out') {
+        setNote(SIGNED_OUT_SHORT)
       } else if (status === 401) {
         onRefused()
       } else {

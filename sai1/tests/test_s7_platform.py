@@ -107,9 +107,41 @@ def test_container_unprivileged_no_secrets_or_data():
 
     compose = yaml.safe_load((SAI1_DIR / "compose.yaml").read_text(encoding="utf-8"))
     app = compose["services"]["app"]
-    assert app["ports"] == ["127.0.0.1:7860:7860"]      # the proxy on the host only
-    assert {v.split(":")[1] for v in app["volumes"]} == {"/app/sai1/data", "/models"}
+    assert app["ports"] == ["127.0.0.1:7860:3000"]      # the proxy on the host only
+    assert [v.split(":")[1] for v in app["volumes"]] == ["/app/sai1/data"]
     assert app["env_file"] == ".env" and "environment" not in app
+    assert "/api/health" in " ".join(app["healthcheck"]["test"])
+
+
+def test_image_holds_pinned_model_and_index():
+    from rag import config
+
+    dockerfile = (SAI1_DIR / "Dockerfile").read_text(encoding="utf-8")
+    args = dict(re.findall(r"^ARG (EMBED_MODEL\w*)=(\S+)", dockerfile, re.M))
+    assert args == {"EMBED_MODEL": config.EMBED_MODEL_NAME,
+                    "EMBED_MODEL_REVISION": config.EMBED_MODEL_REVISION}
+    env = dict(re.findall(r"\b(HF_HUB_OFFLINE|RAG_RERANK|RAG_WARM_UP|RAG_CHROMA_PATH)=(\S+)",
+                          dockerfile))
+    assert env == {"HF_HUB_OFFLINE": "1", "RAG_RERANK": "0", "RAG_WARM_UP": "1",
+                   "RAG_CHROMA_PATH": "/app/index/chroma_db"}
+    # the model below the code, so an update of the code keeps its layer
+    assert (dockerfile.index("HuggingFaceEmbedding(") < dockerfile.index("COPY sai1/rag/")
+            < dockerfile.index("RUN python -m rag.build_index"))
+    assert "--port\", \"3000\"" in dockerfile and "EXPOSE 3000" in dockerfile
+
+
+def test_image_published_from_main_only():
+    import yaml
+
+    workflow = SAI1_DIR.parent / ".github" / "workflows" / "sai1.yml"
+    steps = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["image"]["steps"]
+    pushing = [s for s in steps if "ghcr.io" in str(s.get("run", "")) + str(s.get("with", ""))
+               or s.get("with", {}).get("push")]
+    assert len(pushing) == 3      # the tag, the login and the push
+    for step in pushing:
+        assert step["if"] == "github.event_name == 'push' && github.ref == 'refs/heads/main'"
+    text = workflow.read_text(encoding="utf-8")
+    assert "sha-${GITHUB_SHA::7}" in text and ":latest" not in text
 
 
 def test_app_writes_only_under_data():
@@ -123,7 +155,8 @@ def test_app_writes_only_under_data():
             "(c.CHROMA_PATH, c.HANDOVER_PATH, c.ANSWER_LOG_PATH, c.FEEDBACK_PATH, c.EVAL_DIR)])")
     out = subprocess.run([sys.executable, "-c", code], cwd=SAI1_DIR, env=env,
                          capture_output=True, text=True, check=True).stdout
-    assert set(out.split()) == {"data"}       # compose.yaml mounts a volume on data/
+    # compose.yaml mounts a volume on data/; the image moves the index out of it
+    assert set(out.split()) == {"data"}
 
 
 def test_feedback_log_without_text(client, fake_llm, fake_retrieval):
