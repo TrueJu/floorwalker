@@ -1,5 +1,6 @@
 # Floorwalker CI: locked install, frozen-pack checks, lint and tests (no API key, no model
-# download), a build of the page, and a build of the container image, which is not published.
+# download), a build of the page, and a build of the container image, which a push to main
+# publishes as ghcr.io/trueju/floorwalker:sha-<7 characters of the commit>.
 name: sai1
 
 on:
@@ -62,21 +63,34 @@ jobs:
           git status --porcelain --ignored -- dist
           test -z "$(git status --porcelain --ignored -- dist)"
 
-  # Built with the same commands as on the server, so a change that breaks the image
-  # fails here. .env is the example file and holds no key.
+  # The image the server runs. Built from the layer cache of earlier runs, so an update
+  # changes only the small layers on top (SPEC 9.1). A pull request builds and checks it;
+  # a push to main also publishes it, after the tests and the page check passed.
   image:
+    needs: [test, page]
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
-      - name: Build the image (CPU-only lock; the build checks the pack's freeze)
-        working-directory: sai1
-        run: |
-          cp .env.example .env
-          docker compose build
+      - name: Free disk space (the runner holds the image, about 4.5 GB, more than once)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: docker/setup-buildx-action@v4
+      - name: Build the image (CPU-only lock; checks the pack's freeze, downloads bge-m3, builds the index)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: sai1/Dockerfile
+          load: true
+          tags: floorwalker:ci
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
       - name: The image runs as a non-root user, without CUDA, reads the pack and has the page
-        working-directory: sai1
         run: |
-          docker compose run --rm -T app python -c "
+          docker run --rm floorwalker:ci python -c "
           import os, torch
           from rag.documents import load_documents
           import app
@@ -85,3 +99,43 @@ jobs:
           assert len(load_documents()) == 56, 'pack B has 56 entries'
           assert (app.PAGE_DIR / 'index.html').exists(), 'no built page'
           "
+      - name: Health check on port 3000 with wget, as the server's compose file runs it
+        run: |
+          docker run -d --name app floorwalker:ci
+          for i in $(seq 30); do
+            docker exec app wget --spider -q http://127.0.0.1:3000/api/health && break
+            sleep 2
+          done
+          # the exact command of the server's compose file, which sends HEAD
+          docker exec app wget --spider -q http://127.0.0.1:3000/api/health
+          docker exec app wget -q -O - http://127.0.0.1:3000/api/health | grep -F '"ok":true'
+          docker logs app
+          docker rm -f app
+      - name: Without network, the built-in index and model find KP-02 for the printer question
+        run: |
+          docker run --rm --network none floorwalker:ci python -c "
+          from rag.pipeline import retrieve_sources
+          ids = [sid for sid, _ in retrieve_sources('Im Citrix fehlt mein Drucker. Was kann ich tun?')]
+          print(ids)
+          assert 'KP-02' in ids[:4], ids
+          "
+      - name: Tag of the commit
+        id: tag
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "image=ghcr.io/trueju/floorwalker:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the checked image (all layers come from the cache)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: sai1/Dockerfile
+          push: true
+          tags: ${{ steps.tag.outputs.image }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha

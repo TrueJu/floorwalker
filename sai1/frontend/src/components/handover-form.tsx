@@ -9,11 +9,13 @@ type Result = { ok: true; id: string } | { ok: false }
 const LATER_FIELDS = ['error_message', 'location', 'since'] as const
 
 const failure = (status: number): string =>
-  status === 429
-    ? 'Not handed over: too many requests from this network. Please try again in a minute.'
-    : status === 400
-      ? 'Not handed over: the question is empty or a field is too long.'
-      : 'Not handed over: the issue could not be stored. Please try again in a minute.'
+  status === 401
+    ? 'Not handed over: you are signed out. Reload the page and sign in again.'
+    : status === 429
+      ? 'Not handed over: too many requests from this network. Please try again in a minute.'
+      : status === 400
+        ? 'Not handed over: the question is empty or a field is too long.'
+        : 'Not handed over: the issue could not be stored. Please try again in a minute.'
 
 const BUTTON =
   'bg-brand enabled:hover:bg-brand-dark min-h-11 rounded-xl px-5 font-semibold text-white transition-colors disabled:opacity-60 motion-reduce:transition-none'

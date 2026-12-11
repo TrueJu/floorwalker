@@ -23,6 +23,7 @@ import {
   OUT_OF_SCOPE_TEXT,
   RATED_TEXT,
   RATING_LABEL,
+  SIGNED_OUT_TEXT,
   SOURCES_LABEL,
   WAITING_TEXT,
   WELCOME_TEXT,
@@ -46,6 +47,7 @@ const NOTES: Record<Exclude<Fixed['kind'], 'not_set_up'>, Note> = {
   out_of_scope: OUT_OF_SCOPE_TEXT,
   busy: BUSY_TEXT,
   error: ERROR_TEXT,
+  signed_out: SIGNED_OUT_TEXT,
 }
 const noteOf = (answer: Fixed): Note =>
   answer.kind === 'not_set_up' ? NOT_SET_UP[answer.reason] : NOTES[answer.kind]
@@ -58,6 +60,7 @@ const OFFERS_HANDOVER = new Set<Answer['kind']>([
 ])
 
 function toAnswer(status: number, data: Answer | null): Answer {
+  if (status === 401) return { kind: 'signed_out' }
   if (data?.kind === 'answer' && typeof data.text === 'string') return data
   if (data?.kind === 'not_set_up') {
     return data.reason in NOT_SET_UP ? data : { kind: 'error' }

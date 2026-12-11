@@ -139,6 +139,10 @@ HYDE_PROMPT_VERSION = HYDE_PROMPT_PATH.stem
 
 # empty: the project team tab is switched off
 TEAM_PASSWORD = os.getenv("RAG_TEAM_PASSWORD", "")
+# empty: no sign-in, for running it on one's own computer
+ACCESS_PASSWORD = os.getenv("RAG_ACCESS_PASSWORD", "")
+# load the index and the embedding model in the background when the server starts
+WARM_UP = _env_flag("RAG_WARM_UP", "0")
 
 
 SYSTEM_PROMPT = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8").strip()

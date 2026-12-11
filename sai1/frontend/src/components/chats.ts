@@ -7,7 +7,7 @@ export type Answer =
   | { kind: 'answer'; id: string; text: string; sources: Source[] }
   | { kind: 'handover' | 'out_of_scope'; id: string }
   | { kind: 'not_set_up'; reason: keyof typeof NOT_SET_UP }
-  | { kind: 'busy' | 'error' }
+  | { kind: 'busy' | 'error' | 'signed_out' }
 
 export type Turn = {
   key: number

@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import hmac
 import sys
 import threading
+import time
 import uuid
 from collections import OrderedDict
+from contextlib import asynccontextmanager
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,11 +24,18 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
-from rag.config import FEEDBACK_PATH, TEAM_PASSWORD
+from rag.config import ACCESS_PASSWORD, FEEDBACK_PATH, TEAM_PASSWORD, WARM_UP
 from rag.documents import Document, user_facing_documents
 from rag.handover import CITRIX_OR_LOCAL, MAX_CHARS, list_issues, new_issue, save_issue
 from rag.llm import ModelNotConfigured, get_llm
-from rag.pipeline import Result, SearchIndexError, SearchModelError, answer, append_jsonl
+from rag.pipeline import (
+    Result,
+    SearchIndexError,
+    SearchModelError,
+    answer,
+    append_jsonl,
+    retrieve_sources,
+)
 from rag.reply import source_note
 
 PAGE_DIR = Path(__file__).resolve().parent / "frontend" / "dist"
@@ -38,7 +48,27 @@ KEEP_REPLIES = 1000
 replies: OrderedDict[str, dict] = OrderedDict()
 replies_lock = threading.Lock()
 
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+# Sign-in (RAG_ACCESS_PASSWORD): a cookie with its expiry, signed with the password
+ACCESS_COOKIE = "floorwalker_access"
+ACCESS_DAYS = 30
+OPEN_PATHS = {"/api/health", "/api/state", "/api/login"}
+
+
+def warm_up() -> None:
+    try:
+        retrieve_sources("Drucker")
+    except Exception as exc:  # the first question reports it to the user
+        print(f"[floorwalker] warm-up failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if WARM_UP:
+        threading.Thread(target=warm_up, daemon=True).start()
+    yield
+
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 
 
 class Question(BaseModel):
@@ -54,13 +84,38 @@ class Handover(BaseModel):
     since: str = Field("", max_length=MAX_CHARS)
 
 
-class TeamPassword(BaseModel):
+class Password(BaseModel):
     password: str = Field(max_length=200)
 
 
 class Rating(BaseModel):
     id: str = Field(max_length=32)
     helpful: bool
+
+
+def access_token(expires: int, password: str) -> str:
+    mac = hmac.new(password.encode("utf-8"), f"access:{expires}".encode(), hashlib.sha256)
+    return f"{expires}.{mac.hexdigest()}"
+
+
+def signed_in(request: Request) -> bool:
+    if not ACCESS_PASSWORD:
+        return True
+    cookie = request.cookies.get(ACCESS_COOKIE, "")
+    expires = cookie.partition(".")[0]
+    if not (expires.isascii() and expires.isdigit()) or int(expires) < time.time():
+        return False
+    expected = access_token(int(expires), ACCESS_PASSWORD)
+    return hmac.compare_digest(cookie.encode("utf-8"), expected.encode("utf-8"))
+
+
+# Every /api/ address needs the sign-in, also one added later, except these three.
+@app.middleware("http")
+async def sign_in_first(request: Request, call_next):
+    path = request.url.path
+    if path.startswith("/api/") and path not in OPEN_PATHS and not signed_in(request):
+        return JSONResponse({"ok": False, "kind": "signed_out"}, 401)
+    return await call_next(request)
 
 
 @app.exception_handler(RequestValidationError)
@@ -86,9 +141,32 @@ def model_ready() -> bool:
     return True
 
 
+# HEAD too: the server's health check is wget --spider
+@app.api_route("/api/health", methods=["GET", "HEAD"])
+def health() -> dict:
+    """For the health checks of Docker and the proxy: no sign-in, no model."""
+    return {"ok": True}
+
+
 @app.get("/api/state")
-def state() -> dict:
-    return {"ready": model_ready(), "team": "locked" if TEAM_PASSWORD else "off"}
+def state(request: Request) -> dict:
+    access = "off" if not ACCESS_PASSWORD else "open" if signed_in(request) else "locked"
+    return {"ready": model_ready(), "team": "locked" if TEAM_PASSWORD else "off",
+            "access": access}
+
+
+@app.post("/api/login")
+def login(body: Password) -> JSONResponse:
+    if not ACCESS_PASSWORD:
+        return JSONResponse({"ok": False}, 404)
+    # constant time
+    if not hmac.compare_digest(body.password.encode("utf-8"), ACCESS_PASSWORD.encode("utf-8")):
+        return JSONResponse({"ok": False}, 401)
+    max_age = ACCESS_DAYS * 24 * 3600
+    res = JSONResponse({"ok": True})
+    res.set_cookie(ACCESS_COOKIE, access_token(int(time.time()) + max_age, ACCESS_PASSWORD),
+                   max_age=max_age, httponly=True, secure=True, samesite="strict")
+    return res
 
 
 def not_set_up(reason: str, exc: Exception) -> JSONResponse:
@@ -159,7 +237,7 @@ def hand_over(body: Handover) -> JSONResponse:
 
 
 @app.post("/api/issues")
-def issues(body: TeamPassword) -> JSONResponse:
+def issues(body: Password) -> JSONResponse:
     if not TEAM_PASSWORD:
         return JSONResponse({"ok": False}, 404)
     # constant time
