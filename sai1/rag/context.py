@@ -1,3 +1,4 @@
+# Builds the model's context from the retrieved entries; checks visibility a second time.
 from __future__ import annotations
 
 from pathlib import Path

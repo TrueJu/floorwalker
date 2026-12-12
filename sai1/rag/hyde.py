@@ -1,3 +1,4 @@
+# Optional HyDE: a draft answer that only feeds the search by meaning, never the answer.
 from __future__ import annotations
 
 import sys

@@ -1,3 +1,4 @@
+# Checks the model's reply: answer with valid sources, hand-over or out of scope.
 from __future__ import annotations
 
 import re

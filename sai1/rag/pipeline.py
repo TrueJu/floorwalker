@@ -1,3 +1,4 @@
+# One question end to end: masking, search, context, model call, reply check and the answer log.
 from __future__ import annotations
 
 import json
@@ -248,6 +249,8 @@ def answer_stream(query: str) -> Iterator[str | Result]:
     yield result
 
 
+# the page and the evaluation wait for the whole reply; answer_stream is there for
+# callers that show the text as it arrives
 def answer(query: str) -> Result:
     result = None
     for item in answer_stream(query):

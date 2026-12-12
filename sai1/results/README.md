@@ -7,6 +7,11 @@ the real interviews and is kept outside this repository, so these files are
 committed only after the team has agreed that the texts may be shared with the
 graders. Until then this folder holds the runs without any of those texts.
 
+The commits named below (`221f5e5`, `cf9b689`, `7a8d190`) are in the team's
+private working repository. This repository starts from its `ecc16b6`, which
+contains all three (root README); since then the search and prompt code has
+only gained the two settings for the server, the sign-in and the warm-up.
+
 ## Runs of 5 December 2026
 
 - [`20261205/runs.json`](20261205/runs.json): ten runs, the four prompt
@@ -116,7 +121,7 @@ HyDE drafts by `claude-haiku-5-5`, median 1.3 s per draft, no fall-back.
   model never saw them; G12 is the one miss behind every "5/6" recall@4 and
   the "8/9" of the retrieval table, and every valid run handed it over. The
   report lists loading the contacts into every context as a mitigation
-  (Table 9); it is not built (README, Known issues). SAI2, which loads all
+  (Table 6, main risks); it is not built (README, Known issues). SAI2, which loads all
   contacts, cites KO-02 for this question. On top of that, the coverage check
   marks G12 "covered", so `rag/eval/cases.py` expects an answer (SPEC §8: gold
   -> answer), while its gold answer type is "Escalate to a person", which

@@ -1,3 +1,4 @@
+# Every setting, read once from the environment (.env); defaults in .env.example.
 from __future__ import annotations
 
 import os

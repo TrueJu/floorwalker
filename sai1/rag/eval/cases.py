@@ -1,3 +1,4 @@
+# Test cases for the evaluation: gold, extra and behaviour cases, and the pack fingerprint.
 from __future__ import annotations
 
 import hashlib

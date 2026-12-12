@@ -3,8 +3,8 @@
 The SAI1 deployment lecture ends with a map of every part of a production
 system; the lecturer's BikeShop example puts itself on that map. This page
 does the same for Floorwalker: which boxes the MVP has, where they are, and
-which it leaves out. What is missing is what report chapter 7 lists as still
-to build.
+which it leaves out. What is missing is what the report lists as still to build
+(chapter 7, "From MVP to product").
 
 ✅ in Floorwalker · 🟡 partly · ⬜ not in Floorwalker
 
@@ -36,4 +36,4 @@ to build.
 | **CI (tests)** | ✅ Tests per build slice, lint, pack freeze and format checks on every pull request; a second job builds the page and checks that the committed build matches it, a third builds the container image, checks it (health on port 3000, search without network) and, on `main`, publishes it. | [tests/](tests/), [sai1.yml](../.github/workflows/sai1.yml) |
 | **Deploy, staging, production, rollback** | 🟡 CI publishes every commit on `main` as an image, `ghcr.io/trueju/floorwalker:sha-<commit>` (CPU only, pinned versions, model and index inside, no secret). The server runs the tag the operator names and changes it by hand. No staging, no automatic deploy; rollback is the earlier tag. A compose file and the commands for a server of one's own are in the README. | [Dockerfile](Dockerfile), [compose.yaml](compose.yaml), [README: Run with Docker](README.md#run-with-docker) |
 | **Secrets** | ✅ `.env` is gitignored; `.env.example` lists every setting with its default and no secret value. | [.env.example](.env.example) |
-| *(not on the map)* **evaluation** | 🟡 The commands for report Table 7 and for retrieval (plain and with HyDE) exist and are tested, and so does an LLM judge (SAI2's) that fills in the rating sheets, not yet validated against human labels; first runs on 5 Dec 2026 in `results/`, without question and answer texts. | [rag/eval/](rag/eval/), [results/](results/), [SPEC §8](SPEC.md) |
+| *(not on the map)* **evaluation** | 🟡 The commands for report Table 3 (results) and for retrieval (plain and with HyDE) exist and are tested, and so does an LLM judge (SAI2's) that fills in the rating sheets, not yet validated against human labels; first runs on 5 Dec 2026 in `results/`, without question and answer texts. | [rag/eval/](rag/eval/), [results/](results/), [SPEC §8](SPEC.md) |

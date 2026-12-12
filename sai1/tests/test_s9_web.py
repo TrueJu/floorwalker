@@ -1,3 +1,4 @@
+# S9 web interface: the page and its JSON endpoints.
 from __future__ import annotations
 
 import re

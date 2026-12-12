@@ -1,3 +1,4 @@
+# Optional masking of personal data in a question before it is searched or sent anywhere.
 from __future__ import annotations
 
 import re
@@ -47,6 +48,7 @@ SALUTATION_NAME_RE = re.compile(
     r"(?:[ \t]+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß'-]+){0,2})"
 )
 
+# order matters: an e-mail before its domain, an IBAN or a date before the bare numbers in it
 _REGEX_RULES = (
     (EMAIL_RE, "[EMAIL]"),
     (URL_RE, "[URL]"),

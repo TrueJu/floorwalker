@@ -25,13 +25,13 @@ Status: 22 November 2026, after the pre-submission review.
 - A user asks in her own words and gets a short answer from the pack, with the entry IDs it used; known problems are marked as such.
 - When the pack has no answer, the assistant does not guess: the user confirms a structured issue for the project team, and the team sees the list.
 - Only user-facing entries ever reach the model or the user (leak test, §5 R7).
-- The four prompt versions can be compared, and one command produces the metrics of report Table 7 on pack B and pack B-base.
+- The four prompt versions can be compared, and one command produces the metrics of report Table 3 (results) on pack B and pack B-base.
 - A stranger can install, run and test it from the README.
 
 **Non-goals**
-- Care, medical or medication advice: never (report §3.2: only questions on system usage; §5 R4).
+- Care, medical or medication advice: never (report ch. 3: only questions on system usage; §5 R4).
 - Follow-up questions: each question is answered on its own (§5 R8).
-- The steps report Table 8 lists as "needed before customers pay":
+- The steps report Table 4 lists as "needed before customers pay":
   - sign-in and roles for users: no accounts; the page has one shared password for everyone (§9.2) and the team list a second one (§7);
   - the ticket workflow: the hand-over ends in a file, and the project team adds pack entries by hand;
   - a channel staff already use: the MVP is a web chat;
@@ -51,6 +51,7 @@ sai1/
     system_cot.md
     user.md                 context, question and the reply format all versions share
     hyde_zero_shot.md       the prompt for the HyDE draft (§6); holds no pack content
+    judge.md                the LLM judge's prompt for the rating sheets (§8)
   rag/
     config.py               every setting, read from the environment
     documents.py            reads the pack entry by entry; visibility labels
@@ -66,10 +67,11 @@ sai1/
     eval/
       cases.py              gold, extra and behaviour cases; pack fingerprint
       behaviour_cases.json  hand-over, no clinical advice, leak test
-      run_eval.py           the Table 7 evaluation and the rating summary
+      run_eval.py           the evaluation (report Table 3) and the rating summary
       eval_retrieval.py     retrieval on its own (four set-ups, each without and with HyDE)
+      judge.py              fills in the rating sheets with an LLM outside the Claude family (§8)
   tests/                    one file per group of build slices (§10)
-  results/                  evaluation runs the report cites (§8)
+  results/                  evaluation runs the report cites (§8); 20261205/tables.py prints their tables
   pytest.ini  ruff.toml     test and lint settings
   .gitignore                .env and data/ stay local
   requirements.in           direct dependencies
@@ -154,7 +156,7 @@ HyDE (hypothetical document embeddings): a model first writes a draft answer to 
 - recall@4 and MRR of a run are taken from the search its answers used, not from a second search. The retrieval settings say whether HyDE was on; if so, also the draft model and the draft prompt (version and sha256), every record says whether its draft was used or fell back, and the summary counts the fall-backs.
 - `python -m rag.eval.eval_retrieval` measures recall@1, recall@4, MRR and latency for dense or hybrid search with or without the reranker; these four rows need no language model and no API key.
 - **HyDE (§6) in the retrieval benchmark.** With `LLM_BACKEND=anthropic` and an API key, the same command adds the four set-ups again with HyDE, whatever `RAG_HYDE` says. One draft is written per case and used in all four HyDE rows, so they differ only in the search. A case whose draft failed is searched with the question, as the app would, and is listed. The latency of a HyDE row is the search alone; the time of the draft calls is reported next to the rows. Without a key, or with `--no-hyde`, the HyDE rows are left out with one note. With `RAG_REDACT=1` every row searches the masked question, as the app does.
-- **How HyDE is judged.** By its eight-row comparison (recall@1, recall@4, MRR, added time), and by a Table 7 run with `RAG_HYDE=1` next to one without: above all the two hand-over rates, because a draft may make the search return plausible-looking entries for a question the pack does not cover. Drafts differ from call to call, so a HyDE result is one sample; the three extra questions alone are too few to decide. **Measured on 5 December 2026:** recall@4 0.889 in all eight rows, HyDE about 1.3 s per draft, and in the Table 7 run one more question answered instead of handed over (`results/README.md`).
+- **How HyDE is judged.** By its eight-row comparison (recall@1, recall@4, MRR, added time), and by an evaluation run with `RAG_HYDE=1` next to one without: above all the two hand-over rates, because a draft may make the search return plausible-looking entries for a question the pack does not cover. Drafts differ from call to call, so a HyDE result is one sample; the three extra questions alone are too few to decide. **Measured on 5 December 2026:** recall@4 0.889 in all eight rows, HyDE about 1.3 s per draft, and in the evaluation run one more question answered instead of handed over (`results/README.md`).
 
 ## 9. Platform and deployment
 
@@ -244,7 +246,7 @@ Each slice is done when its Given/When/Then pass as pytest, or as a manual check
 - **Given** `requirements-cpu.txt`, **then** it pins the versions of `requirements.txt`, torch as the `+cpu` build, and none of the CUDA libraries (`nvidia-*`, `cuda-*`, `triton`).
 - **Given** the container files (§9.1), **then** the image runs as a non-root user; the build context lets in neither `.env` nor `data/`; the compose file publishes the port on `127.0.0.1` only, keeps `data/` in a volume and names no secret.
 - **Given** the Dockerfile, **then** the model and commit it downloads are those of `rag/config.py`, it sets `RAG_RERANK=0`, `HF_HUB_OFFLINE=1` and `RAG_WARM_UP=1`, builds the index during the build and serves on port 3000; CI publishes the image from `main` only, with a `sha-` tag and never `latest`.
-- **Manual check (container):** the published image on the deployed server becomes healthy and, after the sign-in, answers the printer question at https://floorwalker.widmerwebsites.ch with KP-02 as a source. **Status: not done on the server yet.** On 11 Dec 2026 the image of this branch was built and run on a laptop with podman 5.7: 4.35 GB (packages 1.93 GB, bge-m3 2.29 GB, the rest under 10 MB); the build loads bge-m3 offline and indexes the 53 entries; started like on the server (port 3000, a `.env` with the API key and both passwords, no volume), it answers `wget --spider` on `/api/health` after 5 s, refuses a question without the sign-in, and after it answered the printer question in 4 s with KP-02 and AN-14 as sources, using 0.9 GB of memory; without network the built-in index and model put KP-02 and AN-14 first. Earlier: done on 22 Nov 2026 on a laptop, with podman 5.7 in place of the Docker daemon and without an API key: the image builds (2.2 GB); the index build downloads both models into the volume (4.5 GB) and indexes the 53 entries; the container becomes healthy and keeps index, issues and models when it is replaced; without network the search puts KP-02 and AN-14 first for the printer question; the app answers "not set up yet" without an index and without a key. That was the Gradio image. On 2 Dec 2026 the image with the web interface (§9.2) was built the same way (2.05 GB) and run without an index and without a key: it serves the page as a non-root user, answers "not set up" for the missing index, stores a hand-over and stops cleanly. Not run with the index and the models.
+- **Manual check (container):** the published image on the deployed server becomes healthy and, after the sign-in, answers the printer question at https://floorwalker.widmerwebsites.ch with KP-02 as a source. **Status: in part.** On 12 Dec 2026 the server ran `sha-5c7e03c`: `/api/health` answered 200 to GET and HEAD, `/api/state` reported the answer model set up and the page locked; in headless Chrome at 1280 and 375 px the sign-in card came first with the field focused, a wrong password said "Wrong password.", and the page loaded under the server's CSP without errors; without the sign-in `/api/ask`, `/api/issues` and unknown `/api/` paths answered 401 `signed_out`. An answer on the server after the sign-in is still to be checked by a team member. On 11 Dec 2026 the image of this branch was built and run on a laptop with podman 5.7: 4.35 GB (packages 1.93 GB, bge-m3 2.29 GB, the rest under 10 MB); the build loads bge-m3 offline and indexes the 53 entries; started like on the server (port 3000, a `.env` with the API key and both passwords, no volume), it answers `wget --spider` on `/api/health` after 5 s, refuses a question without the sign-in, and after it answered the printer question in 4 s with KP-02 and AN-14 as sources, using 0.9 GB of memory; without network the built-in index and model put KP-02 and AN-14 first. Earlier: done on 22 Nov 2026 on a laptop, with podman 5.7 in place of the Docker daemon and without an API key: the image builds (2.2 GB); the index build downloads both models into the volume (4.5 GB) and indexes the 53 entries; the container becomes healthy and keeps index, issues and models when it is replaced; without network the search puts KP-02 and AN-14 first for the printer question; the app answers "not set up yet" without an index and without a key. That was the Gradio image. On 2 Dec 2026 the image with the web interface (§9.2) was built the same way (2.05 GB) and run without an index and without a key: it serves the page as a non-root user, answers "not set up" for the missing index, stores a hand-over and stops cleanly. Not run with the index and the models.
 - **Manual check:** from a fresh clone, the README quick start ends in a chat at http://localhost:7860 that answers a printer question with KP-02 as a source (needs an API key and internet access to huggingface.co). **Status: done on 5 Dec 2026** from a fresh clone of `221f5e5`, installed with uv, through `POST /api/ask`: "Im Citrix fehlt mein Drucker. Was kann ich tun?" got an answer with the sources KP-02 (known problem, open) and AN-14; the same question in English and in French got English answers with the same sources (R9).
 
 ### S8 HyDE · `tests/test_s8_hyde.py`
@@ -256,7 +258,7 @@ Each slice is done when its Given/When/Then pass as pytest, or as a manual check
 - **Given** the draft prompt, **then** it holds no entry ID, no placeholder for entries and no entry title, except a program name that the answer prompts use as well ("Outlook").
 - **Given** `RAG_HYDE=1` and `LLM_BACKEND=local`, **when** the settings load, **then** the program stops.
 - **Given** the retrieval benchmark without an API key, **then** the four plain rows are printed and one note says why the HyDE rows are missing; **given** drafts, **then** four HyDE rows follow, each case's draft is written once, and a failed draft is listed and searched with the question.
-- **Given** a Table 7 run with HyDE on, **then** recall@4 and MRR come from the search the answers used, and the run records the HyDE settings and the fall-backs.
+- **Given** an evaluation run with HyDE on, **then** recall@4 and MRR come from the search the answers used, and the run records the HyDE settings and the fall-backs.
 - **Not done yet:** no request has been sent to the real draft model, and nothing is measured (§8). When the first measurement exists, record here the date, the commit and the run.
 
 ### S9 Web interface · `tests/test_s9_web.py`
@@ -283,19 +285,19 @@ Each slice is done when its Given/When/Then pass as pytest, or as a manual check
 
 ## 11. Decisions log
 
-Only decisions recorded in the report (Table 6 "Who decided what") or by the team.
+Only decisions recorded in the report (§4.4 "Who decided what") or by the team.
 
-- **Oct 2026: drop graph-based retrieval and simplify.** Proposed by the lecturers' feedback on the proposal; decided by the team (report, Table 6).
-- **Build on the RAG base of a team member's earlier project** (SAI3, Julien Widmer and Yannic Doutaz). Proposed and decided by the team (Table 6).
-- **Retrieval instead of the whole pack in the prompt.** Our AI assistant (Claude) had suggested the whole pack; the team chose retrieval (Table 6; options in Table 5).
-- **Synthetic pack with a configuration step (RAGEval)**; pack B v2.0 frozen on 12 November 2026 as the test pack, pack A for prompt engineering. Decided by the team (Table 6; pack B README).
-- **Visibility levels and the leak test.** Decided by the team (Table 6).
-- **Four prompting approaches**: zero-shot, RODES, few-shot, chain of thought. Decided by the team (Table 6).
+- **Oct 2026: drop graph-based retrieval and simplify.** Proposed by the lecturers' feedback on the proposal; decided by the team (report §4.4).
+- **Build on the RAG base of a team member's earlier project** (SAI3, Julien Widmer and Yannic Doutaz). Proposed and decided by the team (report §4.4).
+- **Retrieval instead of the whole pack in the prompt.** Our AI assistant (Claude) had suggested the whole pack; the team chose retrieval (report §4.4; options in Table 2).
+- **Synthetic pack with a configuration step (RAGEval)**; pack B v2.0 frozen on 12 November 2026 as the test pack, pack A for prompt engineering. Decided by the team (report §4.4; pack B README).
+- **Visibility levels and the leak test.** Decided by the team (report §4.4).
+- **Four prompting approaches**: zero-shot, RODES, few-shot, chain of thought. Decided by the team (report §4.4).
 - **Answer model: an Anthropic model, with thinking.** Which one is still open; the code's default is Claude Opus 5.5 (team).
 - **22 Nov 2026: adapt this RAG base fully to the hypercare use case** rather than start a new code base (team).
 - **HyDE as a retrieval option to be measured.** Suggested by the SAI1 lecturer in the coaching of 20 November 2026: let the model first write a draft (hypothetical) answer, embed that draft, search the embedding database with it, then rerank; expected gain: better retrieval precision. Two team members decided on 22 November 2026 to build it and measure it against the current set-up; the whole team still has to confirm. Measured on 5 December 2026 without a gain (`results/README.md`), so it stays off by default (§6, §8); the team has yet to confirm.
 
-**Proposed by our AI assistant (Claude) while building this repository, to be confirmed by the team** (report Table 6 asks which decisions an AI assistant proposed):
+**Proposed by our AI assistant (Claude) while building this repository, to be confirmed by the team** (the course asks which decisions an AI assistant proposed; report §4.4):
 - 22 Nov 2026: a third reply type, `OUT_OF_SCOPE`, for care, medical and medication questions, shown as a fixed text (§5 R4).
 - 22 Nov 2026: an answer without a valid source is handed over, not shown (§5 R2).
 - 22 Nov 2026: the hand-over fields are exactly those of KO-01, so "impact" is not asked (§7).
@@ -312,7 +314,7 @@ Only decisions recorded in the report (Table 6 "Who decided what") or by the tea
   - the draft prompt (`prompts/hyde_zero_shot.md`): its wording, that it holds no pack content, and that the draft is always written in German;
   - `RAG_HYDE=1` is refused with a backend other than Anthropic;
   - the answer log gets the HyDE fields only when HyDE is on;
-  - in the retrieval benchmark, one draft per case is shared by the four HyDE rows; in the Table 7 run, recall@4 and MRR are taken from the search the answer used.
+  - in the retrieval benchmark, one draft per case is shared by the four HyDE rows; in the evaluation run, recall@4 and MRR are taken from the search the answer used.
 - 5 Dec 2026, evaluation (`results/README.md`):
   - the LLM judge of SAI2 rates the sheets; a hand-over or out-of-scope reply is rated without a call (no point covered), and required points are judged on every row, also where a hand-over was expected;
   - a request the answer model declines (stop reason `refusal`) is a failure of the answer service, not a hand-over (§5 R5); found because the chain-of-thought prompt is declined by `claude-opus-5-5`;

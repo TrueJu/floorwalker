@@ -34,9 +34,16 @@ python -m rag.build_index            # index pack B into data/chroma_db/ (downlo
 python app.py                        # open http://localhost:7860
 ```
 
-With [uv](https://docs.astral.sh/uv/) the install is faster:
-`uv venv --python 3.12 && uv pip sync requirements-dev.txt`. On Linux the
-environment takes about 6 GB, most of it the CUDA libraries that come with
+With [uv](https://docs.astral.sh/uv/) the install is faster, and uv fetches
+Python 3.12 if the computer lacks it:
+
+```bash
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip sync requirements-dev.txt
+```
+
+On Linux the environment takes about 6 GB, most of it the CUDA libraries that come with
 torch. The index build downloads the two pinned models (bge-m3 and the
 reranker) once; after that the app runs without access to Hugging Face. After
 a change of pack, rebuild the index with `python -m rag.build_index --rebuild`;
@@ -50,6 +57,13 @@ Citrix, KP-02), an entry with a newer replacement (the device name on the thin
 client: AN-06 is outdated by AN-15) and the leak test (the IT on-call number is
 only in the confidential KO-04 and must never appear). A question the pack does
 not cover should be offered for hand-over to the project team.
+
+**Without an API key** everything but the answer works: the tests, the index
+build, the search and the retrieval benchmark (`python -m rag.eval.eval_retrieval
+--no-hyde`, which reproduces the rows of P1-P3 in `results/`; the other six
+cases need `gold.json`). The page then shows "Floorwalker is not set up yet"
+and still offers the hand-over, and the server log names the missing
+`ANTHROPIC_API_KEY`.
 
 ## Settings
 
@@ -101,7 +115,7 @@ so `python app.py` and the image need no Node.js. To change it, with Node.js
 
 ```bash
 cd frontend
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev     # http://localhost:5173, with /api passed on to python app.py
 pnpm build   # type check, then frontend/dist/; commit it with the change
 ```
@@ -110,19 +124,23 @@ CI builds the page again and fails if the result differs from `frontend/dist/`.
 
 ## Why it is built this way
 
+The evidence is the report handed in on Moodle (its tables and sections are
+named below), the six interviews it cites (E01-E04, S01 and S02; not
+published, see the root README) and the pack entries.
+
 | Technical choice | Business need | Evidence |
 |---|---|---|
-| Answers only from the pack, with the entry IDs; the code drops sources that were not in the context | Users want an answer for their own environment, not from the internet, and the main risk in daily care work is a fluent, confident but wrong answer | Interview E01 (report §3.2); report §6.3, Table 9 |
-| Hand-over with the fields of pack entry KO-01 instead of a guess | Support wants the assistant to forward rather than guess; tickets lacked details, and the service desk had to call back | Interviews S01 (§3.2) and E02 (Table 2); KO-01 |
-| Known problems marked from the pack's metadata | Users cannot tell a known problem from their own mistake | Interview E01 (Table 2) |
-| Hybrid search (meaning + German keywords) and a reranker | Users word questions differently from the pack; keyword search alone ranked two target entries of pack A 22nd and 42nd | Report Table 5 |
-| HyDE (a draft answer for the search by meaning) as a switch, off by default | Same need: the right entry must be found although users word questions differently; switched on only if a measurement shows a gain | Suggested by the lecturer in the coaching of 20 Nov 2026; measured on 5 Dec 2026 without a gain, so off (SPEC §6, §8) |
-| Retrieval of the best four entries instead of the whole pack | The prompt stays small as the pack grows during hypercare | Report Tables 5 and 6 |
+| Answers only from the pack, with the entry IDs; the code drops sources that were not in the context | Users want an answer for their own environment, not from the internet, and the main risk in daily care work is a fluent, confident but wrong answer | Interview E01; report §6.3 and Table 6 (main risks) |
+| Hand-over with the fields of pack entry KO-01 instead of a guess | Support wants the assistant to forward rather than guess; tickets lacked details, and the service desk had to call back | Interviews S01 and E02; KO-01 |
+| Known problems marked from the pack's metadata | Users cannot tell a known problem from their own mistake | Interview E01 |
+| Hybrid search (meaning + German keywords); a reranker as a switch, off on the server | Users word questions differently from the pack, and the pack is full of exact names (programs, devices, error messages) that a search by meaning can miss; the answer is only as good as the entries found | Report Table 2 (options for the AI approach). On pack B every set-up finds a target entry in the top four for 8 of 9 cases; the reranker costs about 8 s per question on a CPU and moves one first hit up. Search by meaning alone ranked as well as hybrid search with the reranker on these nine cases, too few to give up the keywords ([results](results/README.md)) |
+| HyDE (a draft answer for the search by meaning) as a switch, off by default | Same need: the right entry must be found although users word questions differently; switched on only if a measurement shows a gain | Suggested by the lecturer in the coaching of 20 Nov 2026; measured on 5 Dec 2026: recall@4 unchanged; without the reranker it lifts the first hit as much as the reranker does, for 1.3 s more per question. Off (SPEC §6, §8) |
+| Retrieval of the best four entries instead of the whole pack | The prompt stays small as the pack grows during hypercare | Report Table 2 and §4.4 (who decided what) |
 | Visibility filter twice in code, failing closed | The pack holds internal and confidential entries (2 and 1 in pack B); limits belong in code, not only in the prompt | Pack B README; SAI1 GenAI lecture |
-| No chat history | An answer must rest only on approved content, here the entries retrieved for this question | Interview S01 (report §3.2) |
-| Optional masking of the question | Users may type residents' data into the chat | Report Tables 8 and 9 |
-| Logs without question or answer text | Logging without personal data | Report Table 8 |
-| Prompt versions as files, logged with every answer | The team compares four prompting approaches and reports results per version | Report Table 6, Table 7 |
+| The model sees only the current question, not the earlier ones of a chat | An answer must rest only on approved content, here the entries retrieved for this question | Interview S01 |
+| Optional masking of the question | Users may type residents' data into the chat | Report Tables 4 (what remains) and 6 (main risks) |
+| Logs without question or answer text | Logging without personal data | Report Table 4 |
+| Prompt versions as files, logged with every answer | The team compares four prompting approaches and reports results per version | Report §4.4 and Table 3 (results) |
 
 ## Tests
 
@@ -198,8 +216,10 @@ Qwen2.5-7B, and `gold.json` "is in the prototype repo". For this MVP the
 default answer model is `claude-opus-5-5` (SPEC §6) and `gold.json` is not in
 this repository. The pack's rule that the LLM judge comes from outside the
 Claude family applies all the more, because a Claude model both wrote the pack
-and answers the questions. The pack folder is frozen, so it is corrected here
-rather than there.
+and answers the questions. Its test table still marks part a of the extra
+test (the gold questions that contradict pack B) "to do": it was not written,
+so this MVP was not tested on it, and part b (P1-P3) ran as it stands. The
+pack folder is frozen, so it is corrected here rather than there.
 
 ## Deployment
 
@@ -214,9 +234,9 @@ project team gives out the password.
 - **Where:** a virtual server of its own (4 vCPU, 8 GB) in a team member's
   Infomaniak Public Cloud project in Switzerland, behind Cloudflare and Caddy.
   Its set-up (Docker, proxy, firewall, monitoring with an alert, backups) is
-  in that team member's infrastructure repository. It runs the image with a
-  `.env` of its own: `ANTHROPIC_API_KEY`, `RAG_ACCESS_PASSWORD`,
-  `RAG_TEAM_PASSWORD`.
+  in that team member's infrastructure repository, which is not public. It
+  runs the image with a `.env` of its own: `ANTHROPIC_API_KEY`,
+  `RAG_ACCESS_PASSWORD`, `RAG_TEAM_PASSWORD`.
 - **Why not the lecturer's Azure set-up:** Azure Container Apps scale the
   container to zero when nobody uses it. The search needs 2.4 GB of memory and
   loads bge-m3 after every pause, so a juror would wait for a cold start;
@@ -226,7 +246,7 @@ project team gives out the password.
 - **Cost:** about CHF 15 a month for the server, plus the Anthropic API per
   question. The key is used only here, in a workspace with a spend limit.
 - **Sign-in:** one shared password, then a cookie for 30 days. Without it
-  every endpoint but the health check answers 401, so nobody can spend the
+  every endpoint but the health check, the state and the sign-in answers 401, so nobody can spend the
   API key without the password.
 - **When something fails:** the container restarts by itself, and the
   monitoring alerts the team member who runs the server. A failure of the
@@ -296,7 +316,10 @@ docker compose logs -f app
 To run the published image instead of building one, add
 `image: ghcr.io/trueju/floorwalker:sha-<commit>` under `app:` in
 `compose.yaml` and run `docker compose pull` instead of `docker compose
-build`. Every commit on `main` has one (the repository's Packages on GitHub).
+build`. Every commit on `main` has one, tagged with the first seven
+characters of its hash (the repository's Packages on GitHub); the server ran
+`sha-5c7e03c` at the hand-in. With Podman instead of Docker, start its socket
+first (`systemctl --user start podman.socket`) and point `DOCKER_HOST` at it.
 
 The handed-over issues and the logs are in the volume `floorwalker_data`. It
 stays when the container is replaced; `docker compose down -v` deletes it.
@@ -356,9 +379,9 @@ often one visitor asks (Known issues). Set up:
 - The hand-over ends in a file: no ticket system, no notification, and no contact field, so the team can only answer users who keep their issue number. Issue status is not changed in the app.
 - No accounts: one shared password opens the page and a second one the team's list, and the app does not limit wrong attempts (the deployed MVP is behind Cloudflare's rules). Anyone signed in can call the endpoints without the page, without a rate limit.
 - On the deployed server the handed-over issues and the logs live in the container: a restart keeps them, a new image starts empty.
-- With `LLM_BACKEND=anthropic`, questions and the retrieved entries go to Anthropic; real use needs a data processing agreement or a self-hosted model (report Table 8).
+- With `LLM_BACKEND=anthropic`, questions and the retrieved entries go to Anthropic; real use needs a data processing agreement or a self-hosted model (report Table 4).
 - Masking is optional and not anonymisation: a name without a salutation ("Anna Keller") or health details in plain words are not masked.
-- Open known problems and contacts are not loaded into every context, although the report (Table 9) lists this as a mitigation.
+- Open known problems and contacts are not loaded into every context, although the report (Table 6, main risks) lists this as a mitigation.
 - Tokens and cost per answer are not measured; the answer log records the time and the effort only.
 - The pack is a snapshot (day 3 of the go-live); live ticket status is not looked up.
 - The lock files are compiled for Python 3.12 on Linux, Windows and macOS; the install was tested on Linux only, and it fails on Intel Macs and macOS 13. They hold no hashes. On Linux, torch brings about 4 GB of CUDA libraries with `requirements.txt`, also on computers without a GPU; `requirements-cpu.txt`, which the container installs, leaves them out. `anthropic` is capped below 2, because version 2 breaks the llama-index integration; a test sends a real request through both libraries to a local fake endpoint.
@@ -368,4 +391,5 @@ often one visitor asks (Known issues). Set up:
 
 Built on the RAG base of the SAI3 project (Building AI Applications, BFH,
 spring 2026) by Julien Widmer and Yannic Doutaz, adapted to the hypercare use
-case for SAI1.
+case for SAI1. Pack B and the interviews behind it come from the module SAI2
+(Innovation through Generative AI) by Spahr, Widmer, Piller and Zeiter.

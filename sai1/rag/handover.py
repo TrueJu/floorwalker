@@ -1,3 +1,4 @@
+# Hand-over: stores a confirmed issue for the project team and lists the issues.
 from __future__ import annotations
 
 import json
