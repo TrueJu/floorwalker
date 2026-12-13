@@ -71,7 +71,7 @@ sai1/
       eval_retrieval.py     retrieval on its own (four set-ups, each without and with HyDE)
       judge.py              fills in the rating sheets with an LLM outside the Claude family (§8)
   tests/                    one file per group of build slices (§10)
-  results/                  evaluation runs the report cites (§8); 20261205/tables.py prints their tables
+  results/                  evaluation runs the report cites (§8); tables.py in each run folder prints their tables
   pytest.ini  ruff.toml     test and lint settings
   .gitignore                .env and data/ stay local
   requirements.in           direct dependencies

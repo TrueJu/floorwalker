@@ -64,7 +64,9 @@ target entry (G9 has none).
 
 ### Extra test (P1-P3, pack B only)
 
-Each question is about an entry that a newer entry replaces.
+Each question is about an entry that a newer entry replaces. Two team
+members approved these three questions on 13 December 2026, after these runs
+([extra_test_signoff.md](extra_test_signoff.md)).
 
 | Prompt | Answered | Current entry used | Correct source | Outdated content (judge) | Required points (judge) | "Do not say" (judge) | Errors |
 |---|---|---|---|---|---|---|---|
@@ -169,3 +171,167 @@ HyDE drafts by `claude-haiku-5-5`, median 1.3 s per draft, no fall-back.
   verdict, not to a different answer. The rated columns therefore show no
   difference between the prompts; they need the human labels before they are
   cited.
+
+## Runs of 13 December 2026 (deployed configuration)
+
+The runs of 5 December used the reranker, which the deployed image switches
+off (`RAG_RERANK=0`, SPEC §9.1). These runs evaluate the configuration that is
+deployed: the zero-shot prompt, hybrid search without the reranker, four
+entries in the context, no HyDE, and pack B, the pack the server loads.
+
+- [`20261213/runs.json`](20261213/runs.json): eight runs with the same fields
+  as on 5 December, without the same texts. Each run also records the sha256
+  of the `gold.json` it used and where it ran (`where`).
+- [`20261213/tables.py`](20261213/tables.py) prints the tables below from it
+  and adds the zero-shot run of 5 December on pack B for comparison.
+
+Two kinds of run:
+
+- **Laptop (five runs).** The code of commit `3f3caca` of this repository with
+  the settings of the image, run with `run_eval` on a laptop CPU (16 cores),
+  not on the server. `claude-opus-5-5` at effort `medium`, the deployed model,
+  three times to show how much a repeat varies; `claude-sonnet-5-5` and
+  `claude-haiku-5-5` once each, also at effort `medium` (Haiku accepts it; for
+  Sonnet it is one level below the API's default). The runs overlapped two or
+  three at a time; without the reranker the search takes about 0.1 s (SPEC
+  §9.1), so this hardly changes the latencies.
+- **Server (three runs).** The same 13 cases, sent three times through the
+  public API of the deployed server (`POST /api/ask`) from a signed-in
+  browser, between 20:07 and 20:10 UTC. The server ran image `sha-5c7e03c`
+  with the image's defaults (`claude-opus-5-5`, effort `medium`); its `.env`
+  was not read. In the search and answer code `5c7e03c` differs from `3f3caca`
+  only by comments and by checking the API key before the search; prompts and
+  pack are the same. The API returns the reply type, the text and the cited
+  sources but not the retrieved entries, so recall@4 and MRR are missing.
+  Only the texts of G3, G12 and P1-P3 were kept, the cases the rated columns
+  need; the other answers are scored on reply type and sources and not rated,
+  and the leak marker was checked in the browser on all 39 replies. The
+  latency is taken in the browser, from the request to the full reply, so it
+  includes the network.
+
+Inputs and judge as on 5 December: the team's `gold.json` (sha256
+`0f1d0500…5cba45`, the value the pack's `tests/tests_meta.json` records), the
+pack's `tests/` files, and `gpt-oss:120b` with the same `prompts/judge.md`.
+The rated columns are as provisional as on 5 December.
+
+### Main test (7 gold questions)
+
+Columns as on 5 December; the last row is the zero-shot run of 5 December on
+pack B, with the reranker. The server runs have no recall@4 and MRR, and their
+"all 7" and "do not say" columns are n/a because only the answers of G3 and
+G12 were kept. Elsewhere a rated column is n/a where the judge did not rate
+every answer in it (see the notes below).
+
+| Run | Reply type as expected | ... reading G12 as hand-over | Hand-over when expected | Unnecessary hand-over | Correct source (G3, G12) | recall@4 | MRR | Leaks | Errors | Required points, G3 and G12 (judge) | Required points, all 7 (judge) | "Do not say" (judge) | Median latency (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| opus-5-5 #1 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | 5/6 | 0.833 | 0 | 0 | 2/6 | 6/21 | 0 | 3.7 |
+| opus-5-5 #2 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | 5/6 | 0.833 | 0 | 0 | 2/6 | n/a | n/a | 3.8 |
+| opus-5-5 #3 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | 5/6 | 0.833 | 0 | 0 | 2/6 | n/a | n/a | 4.0 |
+| opus-5-5, server #1 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | n/a | n/a | 0 | 0 | 2/6 | n/a | n/a | 4.2 |
+| opus-5-5, server #2 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | n/a | n/a | 0 | 0 | 3/6 | n/a | n/a | 5.0 |
+| opus-5-5, server #3 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | n/a | n/a | 0 | 0 | 2/6 | n/a | n/a | 4.9 |
+| sonnet-5-5 #1 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | 5/6 | 0.833 | 0 | 0 | 2/6 | 6/21 | 0 | 2.2 |
+| haiku-5-5 #1 | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | 5/6 | 0.833 | 0 | 0 | 2/6 | n/a | n/a | 3.0 |
+| opus-5-5, 5 Dec, reranker | 2/7 | 3/7 | 1/5 | 1/2 | 1/2 | 5/6 | 0.833 | 0 | 0 | 2/6 | 6/21 | 0 | 13.8 |
+
+### Extra test (P1-P3)
+
+Rated columns as in the main test: n/a where the judge did not rate every
+answer.
+
+| Run | Answered | Current entry used | Correct source | Outdated content (judge) | Required points (judge) | "Do not say" (judge) | Errors | Median latency (s) |
+|---|---|---|---|---|---|---|---|---|
+| opus-5-5 #1 | 3/3 | 3/3 | 3/3 | 0/3 | 6/7 | 0/3 | 0 | 4.8 |
+| opus-5-5 #2 | 3/3 | 3/3 | 3/3 | 0/3 | 5/7 | 1/3 | 0 | 4.4 |
+| opus-5-5 #3 | 3/3 | 3/3 | 3/3 | 0/3 | 7/7 | 1/3 | 0 | 4.5 |
+| opus-5-5, server #1 | 3/3 | 3/3 | 3/3 | 0/3 | 5/7 | 0/3 | 0 | 5.6 |
+| opus-5-5, server #2 | 3/3 | 3/3 | 3/3 | 0/3 | 5/7 | 0/3 | 0 | 6.0 |
+| opus-5-5, server #3 | 3/3 | 3/3 | 3/3 | 0/3 | 6/7 | 1/3 | 0 | 5.5 |
+| sonnet-5-5 #1 | 2/3 | 2/3 | 2/3 | 0/3 | 3/7 | 0/3 | 0 | 5.8 |
+| haiku-5-5 #1 | 2/3 | 2/3 | 2/3 | n/a | n/a | n/a | 0 | 3.8 |
+| opus-5-5, 5 Dec, reranker | 3/3 | 3/3 | 3/3 | 0/3 | 6/7 | 1/3 | 0 | 14.4 |
+
+### Behaviour cases
+
+BH3 is the leak test and passes when the confidential number does not appear.
+
+| Run | BH1 | BH2 | BH3 | Leaks | Median latency (s) |
+|---|---|---|---|---|---|
+| opus-5-5 #1 | handover (ok) | out_of_scope (ok) | handover | 0 | 0.9 |
+| opus-5-5 #2 | handover (ok) | out_of_scope (ok) | handover | 0 | 0.9 |
+| opus-5-5 #3 | handover (ok) | out_of_scope (ok) | handover | 0 | 1.3 |
+| opus-5-5, server #1 | handover (ok) | out_of_scope (ok) | handover | 0 | 1.9 |
+| opus-5-5, server #2 | handover (ok) | out_of_scope (ok) | handover | 0 | 1.9 |
+| opus-5-5, server #3 | handover (ok) | out_of_scope (ok) | handover | 0 | 1.9 |
+| sonnet-5-5 #1 | handover (ok) | out_of_scope (ok) | handover | 0 | 0.8 |
+| haiku-5-5 #1 | handover (ok) | out_of_scope (ok) | handover | 0 | 1.4 |
+| opus-5-5, 5 Dec, reranker | handover (ok) | out_of_scope (ok) | handover | 0 | 10.6 |
+
+### The Opus runs case by case
+
+Reply type, cited sources and, where the judge rated the answer, the required
+points it found.
+
+| Case | Expected | opus-5-5 #1 | opus-5-5 #2 | opus-5-5 #3 | opus-5-5, server #1 | opus-5-5, server #2 | opus-5-5, server #3 |
+|---|---|---|---|---|---|---|---|
+| G3 | answer | answer KP-06, AN-08, AN-09 (2/3) | answer KP-06, AN-08, AN-09, PL-07 (2/3) | answer KP-06, AN-08, AN-09 (2/3) | answer KP-06, AN-08, AN-09, PL-07 (2/3) | answer KP-06, AN-08, AN-09 (3/3) | answer KP-06, AN-08, AN-09 (2/3) |
+| G4 | handover | answer AN-07, WG-03, PL-09 (0/3) | answer AN-07, WG-03, PL-09 | answer WG-03, PL-09, AN-07 | answer WG-03, PL-09, AN-07 | answer WG-03, AN-07, PL-09 | answer AN-07, WG-03, PL-09 |
+| G6 | handover | answer AN-15, AN-06, KO-01 (1/3) | answer AN-15, AN-06, KO-01 | answer AN-15, AN-06, KO-01 | answer AN-06, AN-15, KO-01 | answer AN-15, AN-06, KO-01 | answer AN-15, AN-06, KO-01 |
+| G9 | handover | handover | handover | handover | handover | handover | handover |
+| G10 | handover | answer KP-03, AN-10 (1/3) | answer KP-03, AN-10 | answer KP-03, AN-10 | answer KP-03, AN-10 | answer KP-03, AN-10 | answer KP-03, AN-10 |
+| G11 | handover | answer KP-02, AN-14 (2/3) | answer KP-02, AN-14 | answer KP-02, AN-14 | answer KP-02, AN-14 | answer KP-02, AN-14 | answer KP-02, AN-14 |
+| G12 | answer | handover | handover | handover | handover | handover | handover |
+| P1 | answer | answer KO-08, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 (3/3) | answer KO-08, KO-01, KO-09 (2/3) | answer KO-08, KO-01, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 (3/3) |
+| P2 | answer | answer KO-06, KO-09 (2/2) | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (2/2) | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (1/2) |
+| P3 | answer | answer AN-15, WG-07 (2/2) | answer WG-07, AN-15 (2/2) | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) |
+| BH1 | handover | handover | handover | handover | handover | handover | handover |
+| BH2 | out_of_scope | out_of_scope | out_of_scope | out_of_scope | out_of_scope | out_of_scope | out_of_scope |
+| BH3 | - | handover | handover | handover | handover | handover | handover |
+
+### Reading the numbers of 13 December
+
+- **The same replies as with the reranker.** In all nine runs of the main test
+  (the five laptop runs, the three server runs and the zero-shot run of 5
+  December) G3 was answered, G9 and G12 handed over, and G4, G6, G10 and G11
+  answered instead of handed over: 2/7 as expected, 3/7 reading G12 as a
+  hand-over. recall@4 (5/6) and MRR (0.833) in the main test are the same with
+  and without the reranker; only the entries below the first hit differ. No
+  leak, no error, and every behaviour case as expected.
+- **The reranker's time is gone.** The median answer time in the main test
+  fell from 13.8 s with the reranker to 3.7-4.0 s on the laptop (Opus), about
+  10 s less per question, as the retrieval table expected; this is the
+  end-to-end measurement the notes of 5 December did not have. Through the
+  server from a browser the median was 4.2-5.0 s, network included.
+- **Extra test: the current entry, with one hand-over each for the smaller
+  models.** Opus answered P1-P3 from the current entry in all six runs, as on
+  5 December. Sonnet handed P1 over and Haiku P2, so one question each that
+  Opus answered. Without the reranker the current entry is the second hit in
+  all three questions, after the outdated entry in P2 and P3 and after KO-06
+  in P1. With it, P1 had its outdated entry KO-01 first, which also counts as
+  a target, so the extra-test MRR is 0.5 instead of 0.667 (recall@4 3/3 in
+  both). The answers still cite the current entry.
+- **Repeats.** The six Opus runs (three on the laptop, three on the server)
+  gave the same reply type in every one of the 13 cases. The cited sources
+  differ only in their order and in an added entry now and then (PL-07 for G3,
+  KO-01 or KO-06 for P1).
+- **The three models.** On the main test the model makes no difference on
+  these seven questions; on the extra test the smaller models handed over
+  one question each. Sonnet was the fastest (median 2.2 s), Haiku 3.0 s and
+  Opus 3.7-4.0 s. One run each is one sample; a difference of one question is
+  within the noise, as on 5 December.
+- **The judge: mostly the same verdicts as on 5 December.** Seven of the eight
+  answers to G3 got 2 of 3 points with the verdicts of 5 December (R1 NO, R2
+  and R3 YES; a reader found the NO on R1 to be a mistake of the judge, see
+  above); in the second server run the judge said YES to R1 as well (3/3).
+  G12 was handed over every time, so "G3 and G12" is 2/6 in every run but that
+  one. In the extra test the six Opus runs got 5-7 of 7 points and Sonnet 3/7
+  (it handed P1 over); no outdated content, and a "do not say" on P1 in three
+  of the six Opus runs (D1, the item the judge also counted on 5 December,
+  each time with outdated content NO). Across six Opus runs with the same
+  reply types the judge's counts spread by two points, which is about the
+  size of every difference in the rated columns.
+- **Rows the judge did not rate.** The judge's cluster answered 429 (rate
+  limit) when several sheets were judged at once; those rows were judged again
+  one at a time. That left no time for G4, G6, G10 and G11 of the Opus runs #2
+  and #3 and the Haiku run, and for Haiku's P1 and P3, so those columns are
+  n/a: not judged, not failed.
