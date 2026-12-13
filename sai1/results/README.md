@@ -64,7 +64,9 @@ target entry (G9 has none).
 
 ### Extra test (P1-P3, pack B only)
 
-Each question is about an entry that a newer entry replaces.
+Each question is about an entry that a newer entry replaces. Two team
+members approved these three questions on 13 December 2026, after these runs
+([extra_test_signoff.md](extra_test_signoff.md)).
 
 | Prompt | Answered | Current entry used | Correct source | Outdated content (judge) | Required points (judge) | "Do not say" (judge) | Errors |
 |---|---|---|---|---|---|---|---|
