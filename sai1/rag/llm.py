@@ -1,3 +1,4 @@
+# Answer model backends (Anthropic, OpenAI, a local model) and streaming without the thinking part.
 from __future__ import annotations
 
 import os

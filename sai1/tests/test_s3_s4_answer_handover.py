@@ -1,3 +1,4 @@
+# S3 answer with source, S4 hand-over when the pack has no answer.
 from __future__ import annotations
 
 import json

@@ -1,3 +1,4 @@
+# S1 pack as corpus, S2 visibility filter and leak test.
 from __future__ import annotations
 
 import os

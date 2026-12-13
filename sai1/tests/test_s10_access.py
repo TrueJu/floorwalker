@@ -1,3 +1,4 @@
+# S10 sign-in and health check.
 from __future__ import annotations
 
 import threading

@@ -1,3 +1,4 @@
+# Reads the pack entry by entry, with its metadata and visibility label.
 from __future__ import annotations
 
 import re

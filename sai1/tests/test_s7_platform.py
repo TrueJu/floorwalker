@@ -1,3 +1,4 @@
+# S7 platform: settings, lock files, container image, index build and CI.
 from __future__ import annotations
 
 import json

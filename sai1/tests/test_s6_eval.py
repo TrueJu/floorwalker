@@ -1,3 +1,4 @@
+# S6 evaluation: cases, metrics, rating sheets and the LLM judge.
 from __future__ import annotations
 
 import csv

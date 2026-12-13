@@ -75,6 +75,8 @@ def main() -> int:
         main, note = main_cases(args.gold, args.tests_dir)
         cases += main
         notes += [note] if note else []
+    else:
+        notes.append("Main test skipped: no --gold given, so only the extra cases are scored.")
     extra, note = extra_cases(set(load_documents()), args.tests_dir)
     cases += extra
     notes += [note] if note else []

@@ -1,3 +1,4 @@
+# S8 HyDE.
 from __future__ import annotations
 
 import json
@@ -400,14 +401,18 @@ def test_benchmark_skips_hyde_rows_without_key(monkeypatch, capsys):
     out = json.loads(capsys.readouterr().out)
     assert [(r["mode"], r["rerank"], r["hyde"]) for r in out["results"]] == [
         (mode, rerank, False) for mode, rerank in SET_UPS]
-    assert out["notes"] == ["HyDE rows skipped: the draft needs ANTHROPIC_API_KEY."]
+    assert out["notes"] == [
+        "Main test skipped: no --gold given, so only the extra cases are scored.",
+        "HyDE rows skipped: the draft needs ANTHROPIC_API_KEY.",
+    ]
     assert "hyde" not in out
 
     monkeypatch.setattr(hyde, "ANTHROPIC_API_KEY", "dummy-key-for-the-test")
     monkeypatch.setattr(sys, "argv", ["eval_retrieval", "--no-hyde"])
     assert eval_retrieval.main() == 0
     out = json.loads(capsys.readouterr().out)
-    assert len(out["results"]) == 4 and out["notes"] == ["HyDE rows skipped: --no-hyde was given."]
+    assert len(out["results"]) == 4
+    assert out["notes"][1:] == ["HyDE rows skipped: --no-hyde was given."]
 
 
 def test_benchmark_hyde_rows_one_draft_per_case(monkeypatch, capsys):
@@ -441,7 +446,7 @@ def test_benchmark_hyde_rows_one_draft_per_case(monkeypatch, capsys):
     assert out["hyde"]["fallbacks"] == ["P2"]    # its draft failed
     assert out["hyde"]["model"] == "claude-haiku-5-5"
     assert out["hyde"]["prompt_version"] == "hyde_zero_shot"
-    assert len(out["hyde"]["prompt_sha256"]) == 64 and out["notes"] == []
+    assert len(out["hyde"]["prompt_sha256"]) == 64 and out["notes"][1:] == []
 
     # P1 (target KO-08): second without a draft, first with one
     assert rows[3]["ranks"]["P1"] == 2 and rows[7]["ranks"]["P1"] == 1
@@ -464,7 +469,7 @@ def test_benchmark_no_hyde_rows_when_all_drafts_fail(monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["eval_retrieval"])
     assert eval_retrieval.main() == 0
     out = json.loads(capsys.readouterr().out)
-    assert len(out["results"]) == 4 and "no draft could be written" in out["notes"][0]
+    assert len(out["results"]) == 4 and "no draft could be written" in out["notes"][1]
 
 
 def _run_table7(tmp_path, monkeypatch) -> tuple[dict, str]:

@@ -1,3 +1,4 @@
+# Turns the user-facing pack entries into search nodes; other entries never get here.
 from __future__ import annotations
 
 import hashlib
