@@ -17,6 +17,7 @@ from llama_index.core.embeddings import MockEmbedding
 
 from rag import config, hyde, pipeline
 from rag.documents import load_documents, user_facing_documents
+from rag.llm import ModelNotConfigured
 from rag.reply import ENTRY_ID_RE
 
 QUESTION = "Mein Drucker fehlt im Citrix"
@@ -211,6 +212,14 @@ def test_failed_draft_falls_back_to_question(failure, fake_hyde, fake_llm, monke
     assert result.hyde == "fallback" and _last_log_record()["hyde"] == "fallback"
     err = capsys.readouterr().err
     assert "no HyDE draft" in err and "Drucker" not in err and "too slow" not in err
+
+
+def test_no_draft_without_key(fake_hyde, monkeypatch):
+    drafts = fake_hyde([DRAFT])
+    searches = _record_searches(monkeypatch)
+    with pytest.raises(ModelNotConfigured):     # the tests have no key
+        pipeline.answer(QUESTION)
+    assert drafts.questions == [] and searches == []
 
 
 def test_draft_model_gets_redacted_question(fake_hyde, fake_llm, fake_retrieval, monkeypatch):

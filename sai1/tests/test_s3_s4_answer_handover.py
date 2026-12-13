@@ -194,17 +194,12 @@ def test_app_failing_model_offers_handover(client, fake_retrieval, monkeypatch):
     assert res.status_code == 502 and res.json() == {"kind": "error"}
 
 
-def test_app_missing_api_key_setup_message(client, fake_retrieval, monkeypatch):
-    from rag.llm import ModelNotConfigured
-
-    fake_retrieval(["KP-02"])
-
-    def no_key():
-        raise ModelNotConfigured("LLM_BACKEND='anthropic' requires ANTHROPIC_API_KEY")
-
-    monkeypatch.setattr(pipeline, "get_llm", no_key)
-    res = client.post("/api/ask", json={"question": "Drucker fehlt"})
-    assert res.json() == {"kind": "not_set_up", "reason": "key"}
+def test_app_missing_api_key_setup_message(client, monkeypatch):
+    searched = []
+    monkeypatch.setattr(pipeline, "retrieve_sources", lambda query, **kw: searched.append(query))
+    res = client.post("/api/ask", json={"question": "Drucker fehlt"})   # the tests have no key
+    assert res.status_code == 503 and res.json() == {"kind": "not_set_up", "reason": "key"}
+    assert searched == []   # checked before the search, which first loads the models
 
 
 def test_openai_backend_without_key_raises(monkeypatch):
@@ -220,6 +215,7 @@ def test_app_search_models_not_loaded(client, monkeypatch):
     def offline(query, **kwargs):
         raise pipeline.SearchModelError("Could not load the model BAAI/bge-m3 (OSError).")
 
+    monkeypatch.setattr(pipeline, "get_llm", lambda: None)
     monkeypatch.setattr(pipeline, "retrieve_sources", offline)
     res = client.post("/api/ask", json={"question": "Drucker fehlt"})
     assert res.json() == {"kind": "not_set_up", "reason": "models"}
