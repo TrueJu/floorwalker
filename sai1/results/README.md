@@ -10,7 +10,8 @@ graders. Until then this folder holds the runs without any of those texts.
 The commits named below (`221f5e5`, `cf9b689`, `7a8d190`) are in the team's
 private working repository. This repository starts from its `ecc16b6`, which
 contains all three (root README); since then the search and prompt code has
-only gained the two settings for the server, the sign-in and the warm-up.
+only gained the two settings for the server, the sign-in and the warm-up, and
+it checks the API key before the search instead of after it.
 
 ## Runs of 5 December 2026
 

@@ -81,6 +81,7 @@ def test_missing_index(client, monkeypatch):
     def no_index(query, **kwargs):
         raise pipeline.SearchIndexError("No search index 'pack_b_v2'.")
 
+    monkeypatch.setattr(pipeline, "get_llm", lambda: None)
     monkeypatch.setattr(pipeline, "retrieve_sources", no_index)
     res = client.post("/api/ask", json={"question": "Drucker fehlt"})
     assert res.status_code == 503 and res.json() == {"kind": "not_set_up", "reason": "index"}

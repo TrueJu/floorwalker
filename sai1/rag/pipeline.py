@@ -213,6 +213,8 @@ class Result:
 def answer_stream(query: str) -> Iterator[str | Result]:
     """Yields the reply text so far while it streams, then one Result. No chat history."""
     t0 = time.perf_counter()
+    # first, so a missing key is reported at once and not after loading the search
+    llm = get_llm()
     question = redact(query) if REDACT_ENABLED else query
 
     # the draft only feeds the search, never the answer model
@@ -229,7 +231,7 @@ def answer_stream(query: str) -> Iterator[str | Result]:
     else:
         raw = ""
         prompt = render_user_prompt(context, question)
-        for delta in stream_answer(get_llm(), prompt, SYSTEM_PROMPT):
+        for delta in stream_answer(llm, prompt, SYSTEM_PROMPT):
             raw += delta
             yield raw
         reply = parse_reply(raw, context_ids)

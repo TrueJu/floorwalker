@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -109,6 +110,11 @@ def client():
     # one event loop for all requests, as under uvicorn
     with TestClient(app.app) as client:
         yield client
+
+
+def pytest_sessionfinish(session, exitstatus):
+    # TMP is made at import, before pytest's tmp_path exists, so it is removed here
+    shutil.rmtree(TMP, ignore_errors=True)
 
 
 @pytest.fixture(autouse=True)
