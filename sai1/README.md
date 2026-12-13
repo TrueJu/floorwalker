@@ -233,7 +233,7 @@ project team gives out the password.
   through the Anthropic API, as in the evaluation.
 - **Where:** a virtual server of its own (4 vCPU, 8 GB) in a team member's
   Infomaniak Public Cloud project in Switzerland, behind Cloudflare and Caddy.
-  Its set-up (Docker, proxy, firewall, monitoring with an alert, backups) is
+  Its set-up (Docker, proxy, firewall, monitoring with an alert) is
   in that team member's infrastructure repository, which is not public. It
   runs the image with a `.env` of its own: `ANTHROPIC_API_KEY`,
   `RAG_ACCESS_PASSWORD`, `RAG_TEAM_PASSWORD`.
