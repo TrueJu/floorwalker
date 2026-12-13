@@ -234,9 +234,14 @@ project team gives out the password.
 - **Where:** a virtual server of its own (4 vCPU, 8 GB) in a team member's
   Infomaniak Public Cloud project in Switzerland, behind Cloudflare and Caddy.
   Its set-up (Docker, proxy, firewall, monitoring with an alert) is
-  in that team member's infrastructure repository, which is not public. It
-  runs the image with a `.env` of its own: `ANTHROPIC_API_KEY`,
-  `RAG_ACCESS_PASSWORD`, `RAG_TEAM_PASSWORD`.
+  in that team member's infrastructure repository, which is not public.
+  That team member, Julien Widmer, wrote the infrastructure by hand as code
+  (OpenTofu and cloud-init) for his own web hosting; the MVP runs on a stack
+  of its own from it, with a firewall that lets only Cloudflare through,
+  Fail2ban, automatic security updates, encrypted secrets and central
+  monitoring with an uptime alert. The server runs the image with a `.env` of
+  its own:
+  `ANTHROPIC_API_KEY`, `RAG_ACCESS_PASSWORD`, `RAG_TEAM_PASSWORD`.
 - **Why not the lecturer's Azure set-up:** Azure Container Apps scale the
   container to zero when nobody uses it. The search needs 2.4 GB of memory and
   loads bge-m3 after every pause, so a juror would wait for a cold start;
