@@ -242,8 +242,8 @@ answer.
 | Run | Answered | Current entry used | Correct source | Outdated content (judge) | Required points (judge) | "Do not say" (judge) | Errors | Median latency (s) |
 |---|---|---|---|---|---|---|---|---|
 | opus-5-5 #1 | 3/3 | 3/3 | 3/3 | 0/3 | 6/7 | 0/3 | 0 | 4.8 |
-| opus-5-5 #2 | 3/3 | 3/3 | 3/3 | n/a | n/a | n/a | 0 | 4.4 |
-| opus-5-5 #3 | 3/3 | 3/3 | 3/3 | n/a | n/a | n/a | 0 | 4.5 |
+| opus-5-5 #2 | 3/3 | 3/3 | 3/3 | 0/3 | 5/7 | 1/3 | 0 | 4.4 |
+| opus-5-5 #3 | 3/3 | 3/3 | 3/3 | 0/3 | 7/7 | 1/3 | 0 | 4.5 |
 | opus-5-5, server #1 | 3/3 | 3/3 | 3/3 | 0/3 | 5/7 | 0/3 | 0 | 5.6 |
 | opus-5-5, server #2 | 3/3 | 3/3 | 3/3 | 0/3 | 5/7 | 0/3 | 0 | 6.0 |
 | opus-5-5, server #3 | 3/3 | 3/3 | 3/3 | 0/3 | 6/7 | 1/3 | 0 | 5.5 |
@@ -281,9 +281,9 @@ points it found.
 | G10 | handover | answer KP-03, AN-10 (1/3) | answer KP-03, AN-10 | answer KP-03, AN-10 | answer KP-03, AN-10 | answer KP-03, AN-10 | answer KP-03, AN-10 |
 | G11 | handover | answer KP-02, AN-14 (2/3) | answer KP-02, AN-14 | answer KP-02, AN-14 | answer KP-02, AN-14 | answer KP-02, AN-14 | answer KP-02, AN-14 |
 | G12 | answer | handover | handover | handover | handover | handover | handover |
-| P1 | answer | answer KO-08, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 | answer KO-08, KO-01, KO-06, KO-09 | answer KO-08, KO-01, KO-09 (2/3) | answer KO-08, KO-01, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 (3/3) |
-| P2 | answer | answer KO-06, KO-09 (2/2) | answer KO-06, KO-09 | answer KO-06, KO-09 | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (1/2) |
-| P3 | answer | answer AN-15, WG-07 (2/2) | answer WG-07, AN-15 | answer AN-15, WG-07 | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) |
+| P1 | answer | answer KO-08, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 (3/3) | answer KO-08, KO-01, KO-09 (2/3) | answer KO-08, KO-01, KO-09 (2/3) | answer KO-08, KO-01, KO-06, KO-09 (3/3) |
+| P2 | answer | answer KO-06, KO-09 (2/2) | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (2/2) | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (1/2) | answer KO-06, KO-09 (1/2) |
+| P3 | answer | answer AN-15, WG-07 (2/2) | answer WG-07, AN-15 (2/2) | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) | answer AN-15, WG-07 (2/2) |
 | BH1 | handover | handover | handover | handover | handover | handover | handover |
 | BH2 | out_of_scope | out_of_scope | out_of_scope | out_of_scope | out_of_scope | out_of_scope | out_of_scope |
 | BH3 | - | handover | handover | handover | handover | handover | handover |
@@ -324,12 +324,14 @@ points it found.
   and R3 YES; a reader found the NO on R1 to be a mistake of the judge, see
   above); in the second server run the judge said YES to R1 as well (3/3).
   G12 was handed over every time, so "G3 and G12" is 2/6 in every run but that
-  one. In the extra test Opus got 5-6 of 7 points, Sonnet 3/7 (it handed P1
-  over); no outdated content, and one "do not say" on P1 in the third server
-  run (D1, the item the judge also counted on 5 December, again with outdated
-  content NO).
+  one. In the extra test the six Opus runs got 5-7 of 7 points and Sonnet 3/7
+  (it handed P1 over); no outdated content, and a "do not say" on P1 in three
+  of the six Opus runs (D1, the item the judge also counted on 5 December,
+  each time with outdated content NO). Across six Opus runs with the same
+  reply types the judge's counts spread by two points, which is about the
+  size of every difference in the rated columns.
 - **Rows the judge did not rate.** The judge's cluster answered 429 (rate
   limit) when several sheets were judged at once; those rows were judged again
-  one at a time. That left no time for G4, G6, G10, G11 and P1-P3 of the Opus
-  runs #2 and #3 and the Haiku run, so those columns are n/a: not judged, not
-  failed.
+  one at a time. That left no time for G4, G6, G10 and G11 of the Opus runs #2
+  and #3 and the Haiku run, and for Haiku's P1 and P3, so those columns are
+  n/a: not judged, not failed.

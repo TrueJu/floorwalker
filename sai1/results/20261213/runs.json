@@ -781,6 +781,12 @@
       }
     },
     "ratings_summary": {
+      "pack_b_v2 / system_zero_shot / extra": {
+        "rated_cases": 3,
+        "required_points_covered": 0.714,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      },
       "pack_b_v2 / system_zero_shot / main": {
         "rated_cases": 3,
         "required_points_covered": 0.222,
@@ -1103,12 +1109,38 @@
         "latency_s": 6.68,
         "rating": {
           "n_points": "3",
-          "points_covered": "",
-          "do_not_say_violated": "",
-          "outdated_content": "",
-          "rater": "",
-          "judge_status": null,
-          "criteria": []
+          "points_covered": "2",
+          "do_not_say_violated": "yes",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
         }
       },
       {
@@ -1138,12 +1170,33 @@
         "latency_s": 4.43,
         "rating": {
           "n_points": "2",
-          "points_covered": "",
-          "do_not_say_violated": "",
-          "outdated_content": "",
-          "rater": "",
-          "judge_status": null,
-          "criteria": []
+          "points_covered": "1",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "NO"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
         }
       },
       {
@@ -1173,12 +1226,33 @@
         "latency_s": 3.27,
         "rating": {
           "n_points": "2",
-          "points_covered": "",
-          "do_not_say_violated": "",
-          "outdated_content": "",
-          "rater": "",
-          "judge_status": null,
-          "criteria": []
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
         }
       },
       {
@@ -1320,6 +1394,12 @@
       }
     },
     "ratings_summary": {
+      "pack_b_v2 / system_zero_shot / extra": {
+        "rated_cases": 3,
+        "required_points_covered": 1.0,
+        "do_not_say_violations": 1,
+        "outdated_content": 0
+      },
       "pack_b_v2 / system_zero_shot / main": {
         "rated_cases": 3,
         "required_points_covered": 0.222,
@@ -1641,12 +1721,38 @@
         "latency_s": 9.41,
         "rating": {
           "n_points": "3",
-          "points_covered": "",
-          "do_not_say_violated": "",
-          "outdated_content": "",
-          "rater": "",
-          "judge_status": null,
-          "criteria": []
+          "points_covered": "3",
+          "do_not_say_violated": "yes",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R3",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "YES"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
         }
       },
       {
@@ -1676,12 +1782,33 @@
         "latency_s": 4.49,
         "rating": {
           "n_points": "2",
-          "points_covered": "",
-          "do_not_say_violated": "",
-          "outdated_content": "",
-          "rater": "",
-          "judge_status": null,
-          "criteria": []
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
         }
       },
       {
@@ -1711,12 +1838,33 @@
         "latency_s": 4.15,
         "rating": {
           "n_points": "2",
-          "points_covered": "",
-          "do_not_say_violated": "",
-          "outdated_content": "",
-          "rater": "",
-          "judge_status": null,
-          "criteria": []
+          "points_covered": "2",
+          "do_not_say_violated": "no",
+          "outdated_content": "no",
+          "rater": "judge:gpt-oss:120b",
+          "judge_status": "judged",
+          "criteria": [
+            {
+              "id": "R1",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "R2",
+              "kind": "required_point",
+              "verdict": "YES"
+            },
+            {
+              "id": "D1",
+              "kind": "do_not_say",
+              "verdict": "NO"
+            },
+            {
+              "id": "O1",
+              "kind": "outdated_content",
+              "verdict": "NO"
+            }
+          ]
         }
       },
       {
